@@ -1702,3 +1702,79 @@ html.demo-on .cur-dot,html.demo-on .cur-ring{display:none!important}
 
 /* фото коллег фоном: чтобы сервисы не брали их для превью ссылки на сайт */
 .rec-h .rec-ava{display:block;width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center;flex:none;border:1px solid var(--line)}
+
+/* ===================== МОБИЛЬНАЯ ВЕРСИЯ ГЛАВНОЙ ===================== */
+.vc-more{display:none!important}
+
+/* первый экран: фото и имя в строку, ниже текст, кнопки и цифры на всю ширину */
+@media(max-width:699px){
+  .ah .ah-mid{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:14px!important;row-gap:0!important;align-items:center!important;margin:0 0 12px!important}
+  .ah .ah-mid .ah-who,.ah .ah-mid .ah-line{display:contents!important}
+  .ah .ah-mid .ah-ava{grid-column:1;grid-row:1 / span 2;width:64px!important;height:64px!important;align-self:center!important;margin:0!important}
+  .ah .ah-mid .ah-name{grid-column:2;grid-row:1;align-self:end;font-size:22px!important;line-height:1.15!important;margin:0 0 7px!important;text-align:left}
+  .ah .ah-mid .ah-role{grid-column:2;grid-row:2;align-self:start!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:5px 6px!important;white-space:normal!important;text-align:left;font-size:10px!important;line-height:1.2!important;letter-spacing:.12em;padding:0!important}
+  .ah .ah-role .ah-pos{order:1;flex:0 0 100%}
+  .ah .ah-role .ah-sep{display:none}
+  .ah .ah-role .spin{order:2;font-size:13px;line-height:1}
+  .ah .ah-role [data-i18n]{order:3}
+  .ah .ah-mid .ah-sub,.ah .ah-mid .ah-tag{grid-column:1 / -1;display:block!important;font-size:14.5px!important;line-height:1.45!important}
+  .ah .ah-mid .ah-sub{margin:16px 0 0!important}
+  .ah .ah-mid .ah-sub::after{content:none}
+  .ah .ah-mid .ah-tag{margin:6px 0 0!important}
+  .ah .ah-mid .ah-act{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:16px 0 0!important}
+  .ah .ah-mid .ah-act a{justify-content:center;text-align:center}
+  .ah .ah-c .h-metric{display:grid!important;grid-template-columns:minmax(0,47%) minmax(0,1fr);align-items:center;column-gap:12px;padding:9px 0!important;border-top:1px solid var(--line)!important;text-align:left}
+  .ah .ah-c .h-metric .num{font-size:17px!important;line-height:1.2;white-space:nowrap;margin:0}
+  .ah .ah-c .h-metric .lbl{font-size:11.5px!important;line-height:1.35;margin:0}
+}
+@media(max-width:699px) and (max-height:639px){.ah .ah-mid .ah-tag{display:none!important}}
+
+/* опыт и отзывы: все карточки по одной направляющей с заголовком */
+@media(max-width:900px){
+  .xp-on .xp-line .xp-card,.xp-on .rec-grid .rec{width:100%!important;padding:20px 0!important}
+}
+
+/* вайбкодинг: демо, название и кнопки на одном экране, подробности по кнопке */
+@media(max-width:900px){
+  .vc{gap:16px}
+  .vc-demo{gap:10px}
+  .vc-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .vc-tag{margin-bottom:6px}
+  .vc-info .vc-title{font-size:26px!important;margin:0 0 8px!important}
+  .vc-info .vc-desc{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .vc-info .vc-sub,.vc-info .vc-pain,.vc-info .vc-stack,.vc-info .vm-note{display:none}
+  .vc-info .btn-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}
+  .vc-info .btn-row>*{flex:1 1 auto;justify-content:center;text-align:center}
+  .vc-more{display:inline-flex!important}
+  .vc-more .m-close,.vc.open .vc-more .m-open{display:none}
+  .vc.open .vc-more .m-close{display:inline}
+  .vc.open .vc-demo{display:none}
+  .vc.open .vc-info .vc-desc{display:block;overflow:visible}
+  .vc.open .vc-info .vc-sub,.vc.open .vc-info .vm-note{display:block}
+  .vc.open .vc-info .vc-pain{display:grid;gap:8px}
+  .vc.open .vc-info .vc-stack{display:flex}
+  .vc.open .vc-info .btn-row{order:10}
+  .vib-on #vibe,#vibe.vib-on{padding-top:6svh}
+  .vib-on .vc-line .vc{align-items:start;grid-template-columns:minmax(0,1fr)}
+  .vib-on .vc-demo,.vib-on .vc-info{min-width:0}
+  .vib-on .vc-phone{width:clamp(112px,calc((100svh - 475px) * .462),200px);border-radius:28px;border-width:5px}
+  .vib-on .vm-fit{width:min(100%,calc((100svh - 475px) * 1.2727))}
+  .vib-on .vc.open .vc-info{max-height:calc(100svh - 134px);overflow-y:auto;scrollbar-width:none}
+  .vib-on .vc.open .vc-info>*{flex-shrink:0}
+  .vib-on .vc.open .vc-info .btn-row{position:sticky;bottom:0;background:var(--paper);padding-top:10px}
+}
+/* фигура занимает всё свободное место над именем */
+@media(max-width:699px) and (min-height:760px){.ah .ah-3d{height:clamp(220px,calc(100svh - 545px),330px)!important}}
+/* телефоны с невысоким окном (в браузере видно ~640–760px): подписи цифр остаются, фигура меньше */
+@media(max-width:699px) and (min-height:600px) and (max-height:759px){
+  .ah .ah-3d{height:clamp(96px,calc(100svh - 545px),200px)!important}
+  .ah .ah-c .h-metric .lbl{display:block!important;font-size:11px!important;line-height:1.3}
+  .ah .ah-c .h-metric{padding:6px 0!important}
+}
+/* вайбкодинг: кнопки всегда в одну строку */
+@media(max-width:900px){
+  .vc-info .btn-row{flex-wrap:nowrap}
+  .vc-info .btn-row>a{flex:1 1 auto;min-width:0;padding-left:12px!important;padding-right:12px!important;white-space:nowrap}
+  .vc-info .btn-row>.vc-more{flex:0 0 auto;padding-left:18px!important;padding-right:18px!important;white-space:nowrap}
+}
+@media(max-width:400px){.vc-info .btn-row>*{letter-spacing:.08em!important;font-size:10px!important}}

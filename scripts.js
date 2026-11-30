@@ -578,10 +578,10 @@
         cards.forEach((c, i) => {
           const h = hs[i], d = i - fc;
           const yP1 = (H - 120 + h / 2) - cy, yM1 = (150 - h / 2) - cy;
-          const base = innerWidth <= 900 ? (124 + h / 2 - H / 2) : 0;
+          const narrow = innerWidth <= 900, base = narrow ? (124 + h / 2 - H / 2) : 0;
           const Y = [yM1 - 150, yM1, 0, yP1, yP1 + 150].map(v => v + base);
-          c.style.transform = 'translate(-50%,-50%) translateY(' + lerpK(Y, d).toFixed(1) + 'px) scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : '');
-          c.style.opacity = lerpK([0, 0.22, 1, 0.22, 0], d).toFixed(3);
+          c.style.transform = 'translate(-50%,-50%) translateY(' + lerpK(Y, d).toFixed(1) + 'px)' + (narrow ? '' : ' scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : ''));
+          c.style.opacity = (narrow && d < 0 ? Math.max(0, 1 + d * 1.8) : lerpK([0, 0.22, 1, 0.22, 0], d)).toFixed(3);
           c.style.zIndex = 20 - Math.round(Math.abs(d) * 4);
           c.style.pointerEvents = Math.abs(d) < 0.4 ? 'auto' : 'none';
         });
@@ -642,10 +642,10 @@
         cards.forEach((c, i) => {
           const h = hs[i], d = i - fc;
           const yP1 = (H - 120 + h / 2) - cy, yM1 = (150 - h / 2) - cy;
-          const base = innerWidth <= 900 ? (124 + h / 2 - H / 2) : 0;
+          const narrow = innerWidth <= 900, base = narrow ? (124 + h / 2 - H / 2) : 0;
           const Y = [yM1 - 150, yM1, 0, yP1, yP1 + 150].map(v => v + base);
-          c.style.transform = 'translate(-50%,-50%) translateY(' + lerpK(Y, d).toFixed(1) + 'px) scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : '');
-          c.style.opacity = lerpK([0, 0.22, 1, 0.22, 0], d).toFixed(3);
+          c.style.transform = 'translate(-50%,-50%) translateY(' + lerpK(Y, d).toFixed(1) + 'px)' + (narrow ? '' : ' scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : ''));
+          c.style.opacity = (narrow && d < 0 ? Math.max(0, 1 + d * 1.8) : lerpK([0, 0.22, 1, 0.22, 0], d)).toFixed(3);
           c.style.zIndex = 20 - Math.round(Math.abs(d) * 4);
           c.style.pointerEvents = Math.abs(d) < 0.4 ? 'auto' : 'none';
         });
@@ -759,11 +759,20 @@
     });
   })();
 
+  /* ===== вайбкодинг на мобильных: описание раскрывается по кнопке ===== */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.vc-more'); if (!b) return;
+    const card = b.closest('.vc'), open = card.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    const info = card.querySelector('.vc-info'); if (info) info.scrollTop = 0;
+    dispatchEvent(new Event('resize'));
+  });
+
   /* ===== вайбкодинг: вертикальное скольжение проектов при скролле ===== */
   (function initVibeGlide() {
     const sec = document.getElementById('vibe'), line = sec && sec.querySelector('.vc-line');
     if (!line) return;
-    const mq = matchMedia('(min-width:901px) and (min-height:620px)');
+    const mq = matchMedia('(min-width:901px) and (min-height:620px), (max-width:900px) and (min-height:560px)');
     let stage = null, raf = 0, onScroll = null, onResize = null;
     const orig = [...line.children];
     function teardown() {
@@ -792,8 +801,9 @@
         cards.forEach((c, i) => {
           const h = hs[i], d = i - fc;
           const yP1 = (H - 120 + h / 2) - cy, yM1 = (150 - h / 2) - cy;
-          const Y = [yM1 - 150, yM1, 0, yP1, yP1 + 150].map(v => v + 24);
-          c.style.transform = 'translateY(calc(-50% + ' + lerpK(Y, d).toFixed(1) + 'px)) scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : '');
+          const narrow = innerWidth <= 900, top = 116 + h / 2 - H / 2;
+          const Y = narrow ? [top - 220, top - 120, top, top + 120, top + 220] : [yM1 - 150, yM1, 0, yP1, yP1 + 150].map(v => v + 24);
+          c.style.transform = 'translateY(calc(-50% + ' + lerpK(Y, d).toFixed(1) + 'px))' + (narrow ? '' : ' scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : ''));
           c.style.opacity = Math.max(0, Math.min(1, 1 - Math.abs(d) * 2.4)).toFixed(3);
           c.style.zIndex = 20 - Math.round(Math.abs(d) * 4);
           c.style.pointerEvents = Math.abs(d) < 0.4 ? 'auto' : 'none';
@@ -804,7 +814,7 @@
       const calc = () => {
         const r = stage.getBoundingClientRect(), total = stage.offsetHeight - innerHeight;
         ft = Math.max(0, Math.min(1, -r.top / Math.max(1, total))) * (N - 1);
-        const a = Math.round(ft); if (a !== active) { active = a; cur.textContent = pad(a + 1); }
+        const a = Math.round(ft); if (a !== active) { active = a; cur.textContent = pad(a + 1); cards.forEach((c, i) => { if (i !== a && c.classList.contains('open')) c.querySelector('.vc-more').click(); }); }
         if (!raf) raf = requestAnimationFrame(loop);
       };
       let tk = 0;

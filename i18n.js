@@ -62,6 +62,8 @@ window.EN = {
  "vc_p3": "Progress gets lost in notes and spreadsheets: tonnage, records, week streak and strength index on one screen.",
  "vc_p4": "Extra taps at the gym: weight is picked on a ruler, reps with buttons, last result is filled in for you.",
  "vc_open": "Open the app ↗",
+ "vc_more": "Details",
+ "vc_less": "Hide",
  "vm_c1": "1 · Drag the file in",
  "vm_c2": "2 · See the size in advance",
  "vm_c3": "3 · Pick the compression level",
