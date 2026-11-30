@@ -1699,3 +1699,6 @@ html.demo-on .cur-dot,html.demo-on .cur-ring{display:none!important}
 .ah-3d canvas{opacity:0;transition:opacity .45s ease}
 .ah-3d.ready canvas{opacity:1}
 .ah-3d.leaving canvas{opacity:0;visibility:hidden;transition:none}
+
+/* фото коллег фоном: чтобы сервисы не брали их для превью ссылки на сайт */
+.rec-h .rec-ava{display:block;width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center;flex:none;border:1px solid var(--line)}
