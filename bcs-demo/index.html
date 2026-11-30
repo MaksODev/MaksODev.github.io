@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Интерактивный прототип — BCS Ребалансировка</title>
+<meta name="description" content="Кликабельный прототип модуля «Ребалансировка» для финансовых советников BCS: десктоп и мобильная версия.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css?v=1796035690">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="bar-back" href="../bcs.html" aria-label="Назад к кейсу"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>К кейсу</span></a>
+  <div class="bar-title"><b>Ребалансировка</b><span>интерактивный прототип · BCS</span></div>
+  <div class="b-flow"><label for="screens">Сценарий</label><select id="screens"><option value="rebalance">Ребалансировка</option><option value="send">Отправка клиенту</option><option value="client">Карточка клиента</option></select></div>
+  <div class="bar-right">
+    <div class="seg" id="devSeg" role="tablist" aria-label="Устройство">
+      <button data-dev="desktop" class="on" role="tab"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 14h4M8 11v3"/></svg>Десктоп</button>
+      <button data-dev="mobile" role="tab"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7 12.5h2"/></svg>Мобильная</button>
+    </div>
+    <button class="pill" id="hintBtn" aria-pressed="false"><i></i>Подсказки</button>
+    <button class="pill ghost" id="resetBtn">Сбросить</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="fit" id="fit"><div class="dev" id="dev"><div class="app" id="app"></div></div></div>
+</main>
+
+<aside class="tasks shut" id="tasks" aria-label="Что попробовать">
+  <button class="tasks-h" id="tasksH"><b>Что попробовать</b><em id="tasksN">0/7</em><svg viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></svg></button>
+  <ol id="tasksL"></ol>
+</aside>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="data.js?v=1796035690"></script>
+<script src="core.js?v=1796035690"></script>
+<script src="desktop.js?v=1796035690"></script>
+<script src="mobile.js?v=1796035690"></script>
+<script src="app.js?v=1796035690"></script>
+</body>
+</html>

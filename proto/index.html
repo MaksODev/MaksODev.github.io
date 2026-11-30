@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Интерактивный прототип</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="player.css?v=1796035690">
+</head>
+<body>
+<header class="bar">
+  <a class="b-back" id="toCase" href="../index.html"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>К кейсу</span></a>
+  <div class="b-title"><b id="pTitle">Прототип</b><span id="pSub">интерактивный прототип</span></div>
+  <div class="b-flow"><label for="flow">Сценарий</label><select id="flow"></select></div>
+  <div class="b-right">
+    <div class="seg" id="modeSeg" hidden><button data-m="desktop">Десктоп</button><button data-m="mobile">Мобильная</button></div>
+    <button class="btn ib" id="bPrev" title="Назад (←)" aria-label="Назад"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="btn ib" id="bRestart" title="Сначала (R)" aria-label="Начать сначала"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v3h3"/></svg></button>
+    <button class="btn" id="bHint" aria-pressed="false"><i></i><span>Подсказки</span></button>
+  </div>
+</header>
+<main class="stage" id="stage">
+  <aside class="info" id="info">
+    <div class="i-step" id="iStep"></div>
+    <h2 id="iTitle"></h2>
+    <p id="iText"></p>
+    <ul class="i-legend"><li><i class="l-go"></i>Подсвеченная зона — рабочая кнопка</li><li><i class="l-na"></i>Серый пунктир — в демо недоступно</li><li><i class="l-sc"></i>Колесо или свайп — прокрутка экрана</li></ul>
+    <div class="i-prog"><span id="iProg">Просмотрено 1 экран</span><div><i id="iBar"></i></div></div>
+  </aside>
+  <div class="dev-wrap" id="wrap">
+    <div class="dev" id="dev">
+      <div class="chrome"><i></i><i></i><i></i><span id="url"></span></div>
+      <div class="view" id="view"></div>
+      <div class="over" id="over"></div>
+    </div>
+    <div class="caption" id="caption"></div>
+  </div>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="remark.js?v=1796035690"></script>
+<script src="player.js?v=1796035690"></script>
+</body>
+</html>
