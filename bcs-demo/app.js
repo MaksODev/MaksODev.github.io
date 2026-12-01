@@ -183,7 +183,7 @@ function sendProposal() {
     const d = new Date(), dd = String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
     const t = calc.proposed();
     S.sent.unshift({ id: 'new' + Date.now(), date: dd, mi: ['Отправлено', 'sent'], arch: '—', status: ['sent', 'Отправлено', 1], sum: t ? rub(t) : '1 500 000 000 ₽', fact: '0 ₽', isNew: true });
-    S.filter = 'all'; done('send'); go('client'); toast('Предложение отправлено на ' + em.value.trim(), 'ok', 3200);
+    S.filter = 'all'; done('send'); go('client'); toast('Предложение отправлено на ' + esc(em.value.trim()), 'ok', 3200);
     setTimeout(() => { S.sent.forEach(q => q.isNew = false); }, 2200);
   }, 1500);
 }

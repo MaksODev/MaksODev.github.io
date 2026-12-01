@@ -4,7 +4,7 @@
 
   /* ===== превью палитр: ?theme=lime|navy|cobalt|ember ===== */
   const THEMES = {
-    lime:   { '--paper': '#151613', '--paper2': '#1F201C', '--card': '#1F201C', '--ink': '#F0EEE6', '--ink2': '#B6B2A5', '--line': 'rgba(240,238,230,.16)', '--acc': '#CBE860' },
+    lime:   { '--paper': '#0D0D0C', '--paper2': '#151513', '--card': '#151513', '--ink': '#F0EEE8', '--ink2': '#C2BFB6', '--line': 'rgba(240,238,232,.16)', '--acc': '#FF5A3C' },
     navy:   { '--paper': '#10141D', '--paper2': '#171C27', '--card': '#171C27', '--ink': '#E9E7DF', '--ink2': '#9095A4', '--line': 'rgba(233,231,223,.16)', '--acc': '#FF6A3D' },
     cobalt: { '--paper': '#F4F1E9', '--paper2': '#EAE6DA', '--card': '#FBFAF5', '--ink': '#181611', '--ink2': '#6E6A5E', '--line': 'rgba(24,22,17,.16)', '--acc': '#2B4BEE' },
     ember:  { '--paper': '#F2EFE4', '--paper2': '#E8E4D3', '--card': '#FAF8F0', '--ink': '#15211B', '--ink2': '#5F6B62', '--line': 'rgba(21,33,27,.16)', '--acc': '#D9480F' }
@@ -28,14 +28,6 @@
   const $$ = s => Array.from(document.querySelectorAll(s));
   const EN = window.EN || {}, UI = window.UI, PR = window.PROJECTS || [];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  /* если локального файла картинки нет — подставляем временную заглушку */
-  document.addEventListener('error', e => {
-    const t = e.target;
-    if (t.tagName !== 'IMG' || t.dataset.fb) return;
-    t.dataset.fb = 1;
-    const slug = (t.getAttribute('src') || 'img').split('/').pop().replace(/\.[a-z0-9]+$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    t.src = 'https://picsum.photos/seed/' + slug + '/1200/900';
-  }, true);
   let lang = localStorage.getItem('lang') || 'ru';
   const T = p => (Array.isArray(p) ? p[lang === 'en' ? 1 : 0] : p);
   const U = k => UI[lang][k];
@@ -314,7 +306,7 @@
   let spyObs;
   function renderCase() {
     const root = $('#caseRoot'); if (!root) return;
-    const i = PR.findIndex(p => p.id === (window.__CASE || new URLSearchParams(location.search).get('p')));
+    const i = PR.findIndex(p => p.id === (document.documentElement.dataset.case || new URLSearchParams(location.search).get('p')));
     if (i < 0) { root.innerHTML = `<section class="case-head wrap"><h1>404</h1><p class="lead">${U('nf')} · <a href="index.html#cases">${U('cases')} →</a></p></section>`; return; }
     const p = PR[i], c = p.case, nx = PR[(i + 1) % PR.length], pv = PR[(i - 1 + PR.length) % PR.length];
     document.title = T(p.card.title) + ' — ' + (lang === 'en' ? 'Maksim Ovsyanikov' : 'Максим Овсяников');
@@ -854,13 +846,13 @@
         uniforms: { uT: { value: 0 } },
         vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vW; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vW = wp.xyz; vN = normalize(mat3(modelMatrix)*normal); vV = normalize(cameraPosition-wp.xyz); gl_Position = projectionMatrix*viewMatrix*wp; }',
         fragmentShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vW; uniform float uT;' +
-          'vec3 pal(float t){ vec3 c0=vec3(.03,.04,.08), c1=vec3(.30,.22,.78), c2=vec3(.80,.91,.38), c3=vec3(.96,.97,1.0); t=clamp(t,0.,1.); if(t<.4) return mix(c0,c1,t/.4); if(t<.75) return mix(c1,c2,(t-.4)/.35); return mix(c2,c3,(t-.75)/.25); }' +
+          'vec3 pal(float t){ vec3 c0=vec3(.043,.043,.039), c1=vec3(.231,.227,.212), c2=vec3(1.,.353,.235), c3=vec3(1.,.957,.937); t=clamp(t,0.,1.); if(t<.4) return mix(c0,c1,t/.4); if(t<.75) return mix(c1,c2,(t-.4)/.35); return mix(c2,c3,(t-.75)/.25); }' +
           'void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(vV); float ndv=clamp(dot(n,v),0.,1.);' +
           ' float f=pow(1.-ndv,1.6); float k=f*.75+n.y*.22+n.x*.14+.18*sin(vW.y*2.2+uT*.8);' +
           ' vec3 col=pal(k+.2);' +
           ' vec3 L1=normalize(vec3(-.5,.8,.7)), L2=normalize(vec3(.8,-.2,.5));' +
           ' float s1=pow(max(dot(reflect(-L1,n),v),0.),70.), s2=pow(max(dot(reflect(-L2,n),v),0.),40.);' +
-          ' col+=vec3(1.)*s1*.9+vec3(.8,.9,1.)*s2*.45; col+=f*vec3(.80,.91,.38)*.25;' +
+          ' col+=vec3(1.)*s1*.9+vec3(1.,.9,.86)*s2*.45; col+=f*vec3(1.,.353,.235)*.25;' +
           ' gl_FragColor=vec4(col,1.); }',
         side: T.DoubleSide
       });

@@ -3095,18 +3095,6 @@ window.EXPS = [
           ]
         },
         {
-          tRu: "Магические шахматы",
-          tEn: "Magic Chess",
-          dRu: "Концепт мобильной игры: шахматы с заклинаниями за энергию — заморозка, телепорт и щит. Подбор соперника, игровое поле с подсказками ходов, победа и отдельный экран наград: ежедневные подарки, сундуки и задания. Стиль — сочный «желейный» интерфейс с объёмными кнопками и тремя валютами: энергия, монеты и рубины.",
-          dEn: "A mobile game concept: chess with spells that cost energy — freeze, teleport and shield. Matchmaking, a board with move hints, the victory screen and a separate rewards screen with daily gifts, chests and quests. The style is a juicy jelly-like interface with chunky buttons and three currencies: energy, coins and rubies.",
-          shots: [
-            ["images/exp-3-1.webp?v=1794473889", "Главная и подбор соперника", "Home and matchmaking"],
-            ["images/exp-3-2.webp?v=1794473889", "Партия и заклинание «Заморозка»", "The match and the Freeze spell"],
-            ["images/exp-3-3.webp?v=1794473889", "Победа и ежедневные награды", "Victory and daily rewards"],
-            ["images/exp-3-4.webp?v=1794473889", "Задания и магазин", "Quests and shop"],
-          ],
-        },
-        {
           tRu: "Платформа заявок для менеджеров",
           tEn: "Request platform for managers",
           dRu: "Концепт мобильного приложения для менеджеров, которые обрабатывают заявки на доставку: сводка дня, звонок клиенту, подбор курьера, перенос перезвона, уведомления и профиль. Светлый мягкий интерфейс с крупными цифрами и одним оранжевым акцентом; основной сценарий собран в три шага: позвонить, назначить курьера, перенести перезвон.",

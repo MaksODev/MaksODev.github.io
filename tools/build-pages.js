@@ -31,7 +31,7 @@ for (const p of w.PROJECTS) {
     '    <meta name="twitter:title" content="' + esc(title) + '" />\n' +
     '    <meta name="twitter:description" content="' + esc(desc) + '" />\n' +
     '    <meta name="twitter:image" content="' + img + '" />');
-  html = html.replace('<script src="i18n.js', '<script>window.__CASE = "' + p.id + '";</script>\n    <script src="i18n.js');
+  html = html.replace('<html ', '<html data-case="' + p.id + '" ');
   fs.writeFileSync(path.join(root, p.id + '.html'), html);
   console.log('built', p.id + '.html');
 }

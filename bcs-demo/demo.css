@@ -688,3 +688,44 @@ html,body{background:var(--paper)}
 .pres-box .dd button>svg:last-child{flex:none}
 
 .bar-back{text-decoration:none}
+
+/* ===================== ОБОЛОЧКА ДЕМО В ПАЛИТРЕ REDLINE ===================== */
+:root{--paper:#0D0D0C;--ink:#F0EEE8;--ink2:#C2BFB6;--line:rgba(240,238,232,.15);--line2:#3B3A36;--sh-ac:#FF5A3C;--fd:'Onest',system-ui,sans-serif;--fb:'Onest',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;--g-per:linear-gradient(#FF5A3C,#FF5A3C);--g-glass:linear-gradient(#F0EEE8,#F0EEE8)}
+html,body{background:var(--paper)}
+.bar{background:var(--paper);border-bottom:1px solid var(--line);font-family:var(--fb);color:var(--ink)}
+.stage{background:var(--paper)}
+.b-flow label{color:#8A877E}
+.b-flow select,.b-flow select:hover{border:1.5px solid var(--line2);background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,#F0EEE8 50%),linear-gradient(135deg,#F0EEE8 50%,transparent 50%);background-position:calc(100% - 19px) 52%,calc(100% - 14px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;color:var(--ink);font:600 13px var(--fb);letter-spacing:0;text-transform:none}
+.b-flow select:hover{border-color:var(--ink)}
+.b-flow option{background:#1A1A18}
+.toasts .toast{font-family:var(--fb);background:#1A1A18;border-color:var(--line2)}
+
+.bar-back,.pill,.seg,.bar-screens{background-image:none!important;background-color:transparent!important;border:1.5px solid var(--line2)!important;box-shadow:none!important;animation:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bar-back,.bar-screens button,.seg button,.pill,.tasks-h b,.welcome .btn,.wl-tag{font-family:var(--fb)!important;font-size:13px!important;font-weight:600;letter-spacing:0!important;text-transform:none!important}
+.bar-back,.pill{color:var(--ink)}
+.bar-back:hover,.pill:hover{border-color:var(--ink)!important;background-color:rgba(240,238,232,.07)!important;color:var(--ink)}
+.pill.ghost{border-color:transparent!important}
+.pill.ghost:hover{border-color:var(--line2)!important}
+.bar .seg button.on,.bar-screens button.on,.bar .pill[aria-pressed=true],.welcome .btn.p{background-image:none!important;background-color:var(--ink)!important;border-color:var(--ink)!important;color:#0D0D0C!important;box-shadow:none!important;animation:none!important}
+.welcome .btn.p:hover{background-color:var(--sh-ac)!important;border-color:var(--sh-ac)!important;filter:none}
+.pill[aria-pressed=true] i{background:var(--sh-ac)!important;box-shadow:none}
+.bar-title b{font-family:var(--fd);letter-spacing:-.01em;color:var(--ink)}.bar-title span{color:#8A877E}
+.wl,.tasks{background:#1A1A18;border-color:var(--line2);font-family:var(--fb);color:var(--ink)}
+.wl h2{font-family:var(--fd);letter-spacing:-.025em}
+.wl li i{background:rgba(255,90,60,.16);color:var(--sh-ac)}.wl-tag{color:var(--sh-ac)}
+.tasks-h em{background-image:none!important;background-color:var(--sh-ac)!important;color:#0D0D0C!important;box-shadow:none!important}
+.tasks li.ok i{background:var(--sh-ac);border-color:var(--sh-ac);color:#0D0D0C}
+@media(max-width:900px){.bar-screens button,.seg button{padding:7px 8px;font-size:12px!important}}
+.wl-tag{border-color:rgba(255,90,60,.5);background:rgba(255,90,60,.1)}
+.bar .pill,.welcome .btn.p{font-size:13px!important}.welcome .btn.p{font-size:15px!important}
+.hints [data-hint]::before{border-color:var(--sh-ac)}
+.hints [data-hint]::after{background:var(--sh-ac);color:#0D0D0C}
+
+/* единые кнопки панели: шрифт как у «Наверх» на сайте, одна высота */
+.bar-back,.bar-screens button,.seg button,.pill,.tasks-h b,.welcome .btn,.bar .pill,.welcome .btn.p,.b-flow select,.b-flow select:hover{font-family:var(--fm)!important;font-size:11px!important;font-weight:400!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.bar-back,.bar .pill,.bar .seg,.b-flow select{box-sizing:border-box;height:36px!important}
+.bar-back,.bar .pill{line-height:1}
+.bar .seg{align-items:center;padding:2px}
+.bar .seg button{height:29px;padding-top:0;padding-bottom:0}
+.welcome .btn.p{height:48px!important}
+@media(max-width:900px){.bar-screens button,.seg button,.b-flow select{letter-spacing:.06em!important;font-size:10px!important}}

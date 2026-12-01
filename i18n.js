@@ -114,7 +114,6 @@ window.EN = {
  "go": "View shots →",
  "l1": "Rolex: brand history — concept",
  "l2": "3D room in the style of Star Wars",
- "l3": "Magic Chess",
  "l4": "Request platform for managers",
  "lcta": "Have a challenge like these concepts?",
  "lctag": "Let’s talk →",

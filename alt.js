@@ -11,7 +11,7 @@
   const tx = a => (Array.isArray(a) ? a[lang()] : a);
 
   const hero = $('.ah');
-  const C = { acc: getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#CBE860' };
+  const C = { acc: getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#FF5A3C' };
 
   function countUp(el) {
     const to = parseFloat(el.dataset.to), pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now();
@@ -60,7 +60,7 @@
     const c = el.querySelector('canvas'), g = c.getContext('2d');
     const chars = ['0', '1'], fs = innerWidth < 640 ? 9 : 11, colW = fs * 1.35;
     let w, h, drops, prev, grad, alive = true, skipped = false, lt = 0;
-    const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; grad = g.createLinearGradient(0, h * .1, w, h * .9); [[0, '#8F84FF'], [.3, '#7C6FF2'], [.52, '#C9E766'], [.62, '#DDF486'], [.82, '#8F84FF'], [1, '#C9E766']].forEach(a => grad.addColorStop(a[0], a[1])); const n = Math.ceil(w / colW); drops = Array.from({ length: n }, () => -Math.random() * 12 + Math.random() * (h / fs) * 0.25); prev = new Array(n).fill(' '); g.fillStyle = '#151613'; g.fillRect(0, 0, w, h); };
+    const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; grad = g.createLinearGradient(0, h * .1, w, h * .9); [[0, '#FF5A3C'], [.3, '#FF5A3C'], [.52, '#FF5A3C'], [.62, '#FF5A3C'], [.82, '#FF5A3C'], [1, '#FF5A3C']].forEach(a => grad.addColorStop(a[0], a[1])); const n = Math.ceil(w / colW); drops = Array.from({ length: n }, () => -Math.random() * 12 + Math.random() * (h / fs) * 0.25); prev = new Array(n).fill(' '); g.fillStyle = '#0D0D0C'; g.fillRect(0, 0, w, h); };
     size();
     (function rain(now) {
       if (!alive) return; requestAnimationFrame(rain);
@@ -68,10 +68,10 @@
       const steps = Math.min(10, Math.max(1, Math.round((now - lt) / 21))); lt = now;
       g.font = fs + 'px "JetBrains Mono", monospace'; g.textBaseline = 'top';
       for (let sx = 0; sx < steps; sx++) {
-        g.fillStyle = 'rgba(21,22,19,.13)'; g.fillRect(0, 0, w, h);
+        g.fillStyle = 'rgba(13,13,12,.13)'; g.fillRect(0, 0, w, h);
         for (let i = 0; i < drops.length; i++) {
           const x = i * colW, y = drops[i] * fs, ch = chars[Math.floor(Math.random() * chars.length)];
-          if (y > 0) { g.fillStyle = grad; g.fillText(prev[i], x, y - fs); g.fillStyle = '#F0EEE6'; g.fillText(ch, x, y); }
+          if (y > 0) { g.fillStyle = grad; g.fillText(prev[i], x, y - fs); g.fillStyle = '#F0EEE8'; g.fillText(ch, x, y); }
           prev[i] = ch; drops[i]++;
           if (y > h && Math.random() > 0.975) drops[i] = 0;
         }
