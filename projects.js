@@ -97,8 +97,8 @@ window.PROJECTS = [
      "1,500+ financial"
     ],
     [
-     "советников.",
-     "advisors."
+     "советников",
+     "advisors"
     ]
    ],
    "lead": [
@@ -733,8 +733,8 @@ window.PROJECTS = [
      "platform of"
     ],
     [
-     "из топ-3.",
-     "a top-3 bank."
+     "из топ-3",
+     "a top-3 bank"
     ]
    ],
    "lead": [
@@ -1102,8 +1102,8 @@ window.PROJECTS = [
      "drawing review"
     ],
     [
-     "без рутины.",
-     "without routine."
+     "без рутины",
+     "without routine"
     ]
    ],
    "lead": [
@@ -1681,8 +1681,8 @@ window.PROJECTS = [
      "investments"
     ],
     [
-     "с нуля.",
-     "from zero."
+     "с нуля",
+     "from zero"
     ]
    ],
    "lead": [
@@ -2149,8 +2149,8 @@ window.PROJECTS = [
      "for selling"
     ],
     [
-     "недвижимости.",
-     "real estate."
+     "недвижимости",
+     "real estate"
     ]
    ],
    "lead": [
@@ -2670,8 +2670,8 @@ window.PROJECTS = [
      "for online consultations"
     ],
     [
-     "с психологами.",
-     "with psychologists."
+     "с психологами",
+     "with psychologists"
     ]
    ],
    "lead": [

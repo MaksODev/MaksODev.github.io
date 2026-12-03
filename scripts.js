@@ -56,6 +56,46 @@
     })(t0);
   };
 
+  /* ===== единая раскладка закреплённых блоков: одинаковые отступы, шаг прокрутки и ритм ===== */
+  const FR = (() => {
+    const st = document.documentElement.style;
+    const probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    const f = { stages: new Map() };
+    f.update = () => {
+      const m = innerWidth <= 900, hdr = (document.querySelector('header') || {}).offsetHeight || (m ? 58 : 64);
+      f.m = m; f.hdr = hdr;
+      f.H = Math.max(innerHeight, probe.offsetHeight || 0);          /* высота экрана без учёта прячущихся панелей браузера: на телефоне не прыгает */
+      f.ebTop = hdr + (m ? 22 : 24); f.ebH = 24; f.gap = m ? 28 : 40; f.ctop = f.ebTop + f.ebH + f.gap;
+      f.bot = m ? 36 : 56; f.sec = m ? 96 : 128;                      /* расстояние до подписи следующего блока */
+      f.step = Math.round(Math.max(420, Math.min(640, f.H * 0.7)));   /* сколько прокрутки на одну карточку: везде одинаково */
+      st.setProperty('--hdr', hdr + 'px'); st.setProperty('--eb-top', f.ebTop + 'px'); st.setProperty('--ctop', f.ctop + 'px');
+      st.setProperty('--H', f.H + 'px'); st.setProperty('--bot', f.bot + 'px'); st.setProperty('--sec', f.sec + 'px');
+      st.setProperty('--avail', (f.H - f.ctop - f.bot) + 'px');
+    };
+    /* карточка стоит неподвижно, пока скролл не дойдёт до середины шага, затем плавно сменяется */
+    f.dwell = t => {
+      const i = Math.floor(t), u = t - i, v = Math.max(0, Math.min(1, (u - 0.14) / 0.72));
+      return i + v * v * (3 - 2 * v);
+    };
+    f.tails = () => {
+      document.querySelectorAll('.after-pin').forEach(e => e.classList.remove('after-pin'));
+      f.stages.forEach((h, stage) => {
+        const sec = stage.closest('section'), next = sec && sec.nextElementSibling;
+        const staged = next && [...f.stages.keys()].some(x => next.contains(x));
+        const L = f.H - f.ctop - h;                                    /* свободное место под контентом внутри закреплённого блока */
+        stage.style.marginBottom = (f.sec - L - (staged ? f.ebTop : 0)) + 'px';
+        if (next && !staged) next.classList.add('after-pin');
+      });
+    };
+    f.reg = (stage, h) => { f.stages.set(stage, h); f.tails(); };
+    f.unreg = stage => { f.stages.delete(stage); f.tails(); };
+    f.update();
+    return f;
+  })();
+
   /* ступенчатая прокрутка закреплённых секций: один жест — одна карточка, после остановки карточка стоит неподвижно */
   const STEPPED = false; /* true — листать строго по одной карточке с остановкой */
   function pinStepper(stage, N) {
@@ -140,7 +180,7 @@
   /* переключатель: true — слайдер со скроллом (десктоп), false — прежний список */
   const CASES_SLIDER = true;
   const sliderMQ = matchMedia('(min-height:480px)');
-  let csScroll = null, csStep = null;
+  let csScroll = null, csStep = null, csResize = null, csStage = null, csEb = null;
   function renderSlider(list) {
     const N = PR.length;
     const meta = p => {
@@ -150,6 +190,7 @@
         (p.card.status ? row(U('css'), esc(T(p.card.status)), 'r-st') : '') +
         (im ? row(U('csr'), `<b>${esc(T(im[0]))}</b><small>${esc(T(im[1]))}</small>`, 'r-res') : '');
     };
+    if (csResize) { removeEventListener('resize', csResize); csResize = null; }
     list.classList.add('cs-on');
     list.style.setProperty('--n', N);
     list.innerHTML = `<div class="cs-stage"><div class="cs-pin">
@@ -159,7 +200,10 @@
       <div class="cs-count" aria-hidden="true"><span class="cs-cur"><span class="cs-roll">${PR.map((_, i) => `<i>${pad(i + 1)}</i>`).join('')}</span></span><span class="cs-tot">/${pad(N)}</span></div>
       <p class="cs-hint mono">${U('csh')}</p>
     </div></div>`;
-    const stage = list.querySelector('.cs-stage'), view = list.querySelector('.cs-view');
+    const stage = list.querySelector('.cs-stage'), view = list.querySelector('.cs-view'), pin = list.querySelector('.cs-pin');
+    const sec = list.closest('section'), eb = sec && sec.querySelector(':scope > .eyebrow');
+    if (eb) { eb.classList.add('in'); pin.insertBefore(eb, pin.firstChild); csEb = eb; }
+    csStage = stage;
     const cards = [...list.querySelectorAll('.cs-card')], metas = [...list.querySelectorAll('.cs-meta')], items = [...list.querySelectorAll('.cs-item')];
     let cur = -1;
     /* анимированная карточка: играет, когда страница не скроллится */
@@ -193,13 +237,13 @@
       view.href = PR[i].id + '.html'; view.setAttribute('aria-label', T(PR[i].card.title));
       place(); play();
     };
-    const STEP = () => innerHeight * 0.95;
+    const STEP = () => FR.step;
     /* карточки скользят по экрану: центр → правый верх (прошлая) / левый низ (следующая) */
     const KD = [-2, -1, 0, 1, 2], KR = [14, 8, 0, -9, -14], KS = [0.55, 0.64, 1, 0.64, 0.55], KO = [1, 1, 1, 1, 1];
     const KX = [1.14, 1.0, null, 0.0, -0.14], KY = [-0.2, 0.02, null, 1.0, 1.2];
     const lerpK = (arr, d) => { d = Math.max(-2, Math.min(2, d)); const k = Math.min(3, Math.floor(d + 2)), u = d + 2 - k; return arr[k] + (arr[k + 1] - arr[k]) * u; };
     let ft = 0, fc = 0, glideRaf = 0, geo = null, moving = false;
-    const measure = () => { const pin = view.offsetParent; if (!pin) return; geo = { cx: view.offsetLeft + view.offsetWidth / 2, cy: view.offsetTop + view.offsetHeight / 2, pl: (innerWidth - pin.offsetWidth) / 2, W: innerWidth, H: innerHeight }; };
+    const measure = () => { const pin = view.offsetParent; if (!pin) return; geo = { cx: view.offsetLeft + view.offsetWidth / 2, cy: view.offsetTop + view.offsetHeight / 2, pl: (innerWidth - pin.offsetWidth) / 2, W: innerWidth, H: FR.H }; };
     const draw = () => {
       if (!geo) measure();
       const g = geo;
@@ -207,10 +251,11 @@
       cards.forEach((c, i) => {
         const d = i - fc;
         const x = lerpK(X, d) - g.cx, y = lerpK(Y, d) - g.cy;
-        c.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${lerpK(KR, d).toFixed(2)}deg) scale(${lerpK(KS, d).toFixed(3)})` + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : '');
+        c.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${lerpK(KR, d).toFixed(2)}deg) scale(${lerpK(KS, d).toFixed(3)})`;
         c.style.opacity = lerpK(KO, d).toFixed(3);
         c.style.zIndex = 20 - Math.round(Math.abs(d) * 4);
       });
+      list.style.setProperty('--tf', (1 - Math.min(1, Math.abs(fc - Math.round(fc)) * 3)).toFixed(3));
     };
     const sp = { x: 0, v: 0 };
     const glide = () => {
@@ -220,15 +265,22 @@
       if (!glideRaf && moving) { moving = false; play(); }
     };
     const calc = () => {
-      const r = stage.getBoundingClientRect(), total = stage.offsetHeight - innerHeight;
-      const p = Math.max(0, Math.min(1, -r.top / Math.max(1, total)));
-      const nft = p * (N - 1); if (Math.abs(nft - ft) > 0.001 && !moving) { moving = true; play(); }
+      const r = stage.getBoundingClientRect(), total = Math.max(1, FR.step * (N - 1));
+      const p = Math.max(0, Math.min(1, -r.top / total));
+      const nft = FR.dwell(p * (N - 1)); if (Math.abs(nft - ft) > 0.001 && !moving) { moving = true; play(); }
       ft = nft;
       set(Math.round(ft));
       if (!glideRaf) glideRaf = requestAnimationFrame(glide);
-      const sec = list.closest('section'); if (sec) sec.classList.toggle('cs-started', r.top < innerHeight * 0.28);
     };
-    stage.style.height = (innerHeight + STEP() * (N - 1)) + 'px';
+    const layout = () => {
+      if (!stage.isConnected) return;
+      FR.update();
+      stage.style.height = (FR.H + STEP() * (N - 1)) + 'px';
+      const rows = [view, list.querySelector('.cs-items'), list.querySelector('.cs-metas')].filter(Boolean);
+      const mt = list.querySelector('.cs-metas'), mh = mt ? Math.max(mt.offsetHeight, ...[...mt.children].map(m => m.scrollHeight)) : 0;
+      FR.reg(stage, Math.max(...rows.map(e => e.offsetTop + (e === mt ? mh : e.offsetHeight))) - FR.ctop);
+    };
+    layout();
     if (csScroll) removeEventListener('scroll', csScroll);
     let tick = 0;
     csScroll = () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; calc(); }); };
@@ -244,15 +296,19 @@
     if (!RM) PR.forEach((_, k) => animOf(k));
     place(); set(0); measure(); calc(); fc = ft; draw(); play();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { place(); measure(); draw(); });
-    addEventListener('resize', () => { place(); measure(); draw(); });
+    csResize = () => { layout(); place(); measure(); draw(); };
+    addEventListener('resize', csResize);
   }
   function renderIndex() {
     let list = $('#casesList'); if (!list) return;
     /* свежий узел: сбрасывает старые обработчики и курсорное превью */
     const fresh = list.cloneNode(false); fresh.removeAttribute('data-cur-bound'); fresh.className = 'idx-list'; fresh.removeAttribute('style');
+    if (csEb) { const sec0 = list.closest('section'); if (sec0) sec0.insertBefore(csEb, list); csEb = null; }
     list.replaceWith(fresh); list = fresh; idxCurEl = null; cancelAnimationFrame(idxRaf);
     if (csScroll) { removeEventListener('scroll', csScroll); csScroll = null; }
     if (csStep) { csStep(); csStep = null; }
+    if (csResize) { removeEventListener('resize', csResize); csResize = null; }
+    if (csStage) { FR.unreg(csStage); csStage = null; }
     if (CASES_SLIDER && !RM && sliderMQ.matches) { renderSlider(list); return; }
     list.innerHTML = PR.map((p, i) => {
       const c = p.card;
@@ -535,135 +591,70 @@
   }
 
 
-  /* ===== опыт: вертикальное скольжение карточек при скролле ===== */
-  (function initExpGlide() {
-    const sec = document.getElementById('exp'), line = sec && sec.querySelector('.xp-line');
+  /* ===== опыт, отзывы, вайбкодинг: карточки сменяют друг друга при скролле, везде одинаково ===== */
+  function pinnedCards(cfg) {
+    const sec = document.getElementById(cfg.id), line = sec && sec.querySelector(cfg.line);
     if (!line) return;
-    const mq = matchMedia('(min-height:480px)');
+    const P = cfg.p, mq = matchMedia(cfg.mq);
     let stage = null, raf = 0, onScroll = null, onResize = null;
     const orig = [...line.children];
     function teardown() {
       if (!stage) return;
-      removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); cancelAnimationFrame(raf); if (stage._st) stage._st();
+      removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); cancelAnimationFrame(raf); raf = 0;
+      FR.unreg(stage);
       orig.forEach(c => { c.style.cssText = c.dataset.css || ''; line.appendChild(c); });
       if (stage._eb) sec.insertBefore(stage._eb, line);
-      stage.remove(); stage = null; sec.classList.remove('xp-on');
+      stage.remove(); stage = null; sec.classList.remove(cfg.on);
     }
     function build() {
       if (stage) return;
       const cards = orig, N = cards.length;
-      sec.classList.add('xp-on');
-      stage = document.createElement('div'); stage.className = 'xp-stage';
-      stage.innerHTML = '<div class="xp-pin"><div class="xp-cards"></div><div class="xp-count mono" aria-hidden="true"><b class="xp-cur">01</b><span>/' + pad(N) + '</span></div><p class="xp-hint mono">Листайте ↓</p></div>';
-      const holder = stage.querySelector('.xp-cards'), cur = stage.querySelector('.xp-cur'), hint = stage.querySelector('.xp-hint');
-      cards.forEach(c => { c.dataset.css = c.getAttribute('style') || ''; c.classList.add('in'); holder.appendChild(c); });
+      sec.classList.add(cfg.on);
+      stage = document.createElement('div'); stage.className = P + '-stage';
+      stage.innerHTML = '<div class="' + P + '-pin"><div class="' + P + '-cards"></div><div class="' + P + '-count mono" aria-hidden="true"><b class="' + P + '-cur">01</b><span>/' + pad(N) + '</span></div></div>';
+      const holder = stage.querySelector('.' + P + '-cards'), cur = stage.querySelector('.' + P + '-cur');
+      cards.forEach(c => { c.dataset.css = c.getAttribute('style') || ''; c.classList.add('in'); c.querySelectorAll('.rv').forEach(r => r.classList.add('in')); holder.appendChild(c); });
       line.appendChild(stage);
-      const setHint = () => { hint.textContent = lang === 'en' ? 'Scroll ↓' : 'Листайте ↓'; }; setHint();
-      stage._hint = setHint;
-      const eb = sec.querySelector('.eyebrow'); if (eb) { eb.classList.add('in'); stage.querySelector('.xp-pin').insertBefore(eb, holder); stage._eb = eb; }
-      const STEP = () => innerHeight * 1.0;
-      const lerpK = (a, d) => { d = Math.max(-2, Math.min(2, d)); const k = Math.min(3, Math.floor(d + 2)), u = d + 2 - k; return a[k] + (a[k + 1] - a[k]) * u; };
-      let ft = 0, fc = 0, hs = [], H = innerHeight, active = -1;
-      const measure = () => { H = innerHeight; hs = cards.map(c => c.offsetHeight); stage.style.height = (H + STEP() * (N - 1)) + 'px'; };
+      const eb = sec.querySelector('.eyebrow'); if (eb) { eb.classList.add('in'); stage.querySelector('.' + P + '-pin').insertBefore(eb, holder); stage._eb = eb; }
+      let ft = 0, fc = 0, active = -1, k = 1; const hs = cards.map(() => 0);
+      const measure = () => {
+        FR.update();
+        cards.forEach((c, i) => { if (!c.classList.contains('open') || !hs[i]) hs[i] = c.offsetHeight; });
+        const maxH = Math.max(...hs), avail = FR.H - FR.ctop - FR.bot;
+        k = Math.max(0.7, Math.min(1, avail / Math.max(1, maxH)));
+        stage.style.height = (FR.H + FR.step * (N - 1)) + 'px';
+        FR.reg(stage, hs[N - 1] * k);      /* расстояние до следующего блока считаем от последней карточки: она остаётся на экране в конце */
+      };
       const draw = () => {
-        const cy = H / 2 + 24;
         cards.forEach((c, i) => {
-          const h = hs[i], d = i - fc;
-          const yP1 = (H - 120 + h / 2) - cy, yM1 = (150 - h / 2) - cy;
-          const narrow = innerWidth <= 900, base = narrow ? (124 + h / 2 - H / 2) : 0;
-          const Y = [yM1 - 150, yM1, 0, yP1, yP1 + 150].map(v => v + base);
-          c.style.transform = 'translate(-50%,-50%) translateY(' + lerpK(Y, d).toFixed(1) + 'px)' + (narrow ? '' : ' scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : ''));
-          c.style.opacity = (narrow && d < 0 ? Math.max(0, 1 + d * 1.8) : lerpK([0, 0.22, 1, 0.22, 0], d)).toFixed(3);
+          const d = i - fc, a = Math.max(0, Math.min(1, 1 - Math.abs(d) * 2.2)), y = Math.max(-1, Math.min(1, d)) * 56;
+          c.style.transform = (cfg.cx ? 'translateX(-50%) ' : '') + 'translateY(' + y.toFixed(1) + 'px)' + (k < 1 ? ' scale(' + k.toFixed(3) + ')' : '');
+          c.style.opacity = a.toFixed(3);
+          c.style.visibility = a > 0.004 ? 'visible' : 'hidden';
           c.style.zIndex = 20 - Math.round(Math.abs(d) * 4);
-          c.style.pointerEvents = Math.abs(d) < 0.4 ? 'auto' : 'none';
+          c.style.pointerEvents = Math.abs(d) < 0.35 ? 'auto' : 'none';
         });
       };
       const sp = { x: 0, v: 0 };
       const loop = () => { sp.x = fc; const more = springStep(sp, ft); fc = sp.x; draw(); raf = more ? requestAnimationFrame(loop) : 0; };
       const calc = () => {
-        const r = stage.getBoundingClientRect(), total = stage.offsetHeight - innerHeight;
-        ft = Math.max(0, Math.min(1, -r.top / Math.max(1, total))) * (N - 1);
-        const a = Math.round(ft); if (a !== active) { active = a; cur.textContent = pad(a + 1); }
+        const r = stage.getBoundingClientRect(), total = Math.max(1, FR.step * (N - 1));
+        ft = FR.dwell(Math.max(0, Math.min(1, -r.top / total)) * (N - 1));
+        const a = Math.round(ft); if (a !== active) { active = a; cur.textContent = pad(a + 1); if (cfg.onActive) cfg.onActive(a, cards); }
         if (!raf) raf = requestAnimationFrame(loop);
       };
       let tk = 0;
       onScroll = () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; calc(); }); };
       onResize = () => { measure(); draw(); };
       addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
-      stage._st = pinStepper(stage, N);
       measure(); calc(); fc = ft; draw();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
     }
     const sync = () => { if (!RM && mq.matches) build(); else teardown(); };
     mq.addEventListener('change', sync); sync();
-    const lt = document.getElementById('langToggle'); if (lt) lt.addEventListener('click', () => setTimeout(() => { if (stage && stage._hint) stage._hint(); }, 0));
-  })();
-
-  /* ===== отзывы: вертикальное скольжение карточек при скролле ===== */
-  (function initRecsGlide() {
-    const sec = document.getElementById('recs'), line = sec && sec.querySelector('.rec-grid');
-    if (!line) return;
-    const mq = matchMedia('(min-height:480px)');
-    let stage = null, raf = 0, onScroll = null, onResize = null;
-    const orig = [...line.children];
-    function teardown() {
-      if (!stage) return;
-      removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); cancelAnimationFrame(raf); if (stage._st) stage._st();
-      orig.forEach(c => { c.style.cssText = c.dataset.css || ''; line.appendChild(c); });
-      if (stage._eb) sec.insertBefore(stage._eb, line);
-      stage.remove(); stage = null; sec.classList.remove('xp-on');
-    }
-    function build() {
-      if (stage) return;
-      const cards = orig, N = cards.length;
-      sec.classList.add('xp-on');
-      stage = document.createElement('div'); stage.className = 'xp-stage';
-      stage.innerHTML = '<div class="xp-pin"><div class="xp-cards"></div><div class="xp-count mono" aria-hidden="true"><b class="xp-cur">01</b><span>/' + pad(N) + '</span></div><p class="xp-hint mono">Листайте ↓</p></div>';
-      const holder = stage.querySelector('.xp-cards'), cur = stage.querySelector('.xp-cur'), hint = stage.querySelector('.xp-hint');
-      cards.forEach(c => { c.dataset.css = c.getAttribute('style') || ''; c.classList.add('in'); holder.appendChild(c); });
-      line.appendChild(stage);
-      const setHint = () => { hint.textContent = lang === 'en' ? 'Scroll ↓' : 'Листайте ↓'; }; setHint();
-      stage._hint = setHint;
-      const eb = sec.querySelector('.eyebrow'); if (eb) { eb.classList.add('in'); stage.querySelector('.xp-pin').insertBefore(eb, holder); stage._eb = eb; }
-      const STEP = () => innerHeight * 1.0;
-      const lerpK = (a, d) => { d = Math.max(-2, Math.min(2, d)); const k = Math.min(3, Math.floor(d + 2)), u = d + 2 - k; return a[k] + (a[k + 1] - a[k]) * u; };
-      let ft = 0, fc = 0, hs = [], H = innerHeight, active = -1;
-      const measure = () => { H = innerHeight; hs = cards.map(c => c.offsetHeight); stage.style.height = (H + STEP() * (N - 1)) + 'px'; };
-      const draw = () => {
-        const cy = H / 2 + 24;
-        cards.forEach((c, i) => {
-          const h = hs[i], d = i - fc;
-          const yP1 = (H - 120 + h / 2) - cy, yM1 = (150 - h / 2) - cy;
-          const narrow = innerWidth <= 900, base = narrow ? (124 + h / 2 - H / 2) : 0;
-          const Y = [yM1 - 150, yM1, 0, yP1, yP1 + 150].map(v => v + base);
-          c.style.transform = 'translate(-50%,-50%) translateY(' + lerpK(Y, d).toFixed(1) + 'px)' + (narrow ? '' : ' scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : ''));
-          c.style.opacity = (narrow && d < 0 ? Math.max(0, 1 + d * 1.8) : lerpK([0, 0.22, 1, 0.22, 0], d)).toFixed(3);
-          c.style.zIndex = 20 - Math.round(Math.abs(d) * 4);
-          c.style.pointerEvents = Math.abs(d) < 0.4 ? 'auto' : 'none';
-        });
-      };
-      const sp = { x: 0, v: 0 };
-      const loop = () => { sp.x = fc; const more = springStep(sp, ft); fc = sp.x; draw(); raf = more ? requestAnimationFrame(loop) : 0; };
-      const calc = () => {
-        const r = stage.getBoundingClientRect(), total = stage.offsetHeight - innerHeight;
-        ft = Math.max(0, Math.min(1, -r.top / Math.max(1, total))) * (N - 1);
-        const a = Math.round(ft); if (a !== active) { active = a; cur.textContent = pad(a + 1); }
-        if (!raf) raf = requestAnimationFrame(loop);
-      };
-      let tk = 0;
-      onScroll = () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; calc(); }); };
-      onResize = () => { measure(); draw(); };
-      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
-      stage._st = pinStepper(stage, N);
-      measure(); calc(); fc = ft; draw();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
-    }
-    const sync = () => { if (!RM && mq.matches) build(); else teardown(); };
-    mq.addEventListener('change', sync); sync();
-    document.addEventListener('click', e => { if (e.target.closest('.rec-t') && stage) setTimeout(() => dispatchEvent(new Event('resize')), 30); });
-    const lt = document.getElementById('langToggle'); if (lt) lt.addEventListener('click', () => setTimeout(() => { if (stage && stage._hint) stage._hint(); }, 0));
-  })();
-
+  }
+  pinnedCards({ id: 'exp', line: '.xp-line', p: 'xp', on: 'xp-on', cx: true, mq: '(min-height:480px)' });
+  pinnedCards({ id: 'recs', line: '.rec-grid', p: 'xp', on: 'xp-on', cx: true, mq: '(min-height:480px)' });
 
   /* ===== концепты: стопка карточек — следующая наезжает на предыдущую ===== */
   (function initLabsStack() {
@@ -674,6 +665,7 @@
     function teardown() {
       if (!stage) return;
       removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); cancelAnimationFrame(raf); if (stage._st) stage._st();
+      FR.unreg(stage);
       grid.querySelectorAll('.stk-ph').forEach(w => { const im = w.firstElementChild; im.style.transform = ''; w.replaceWith(im); });
       [...grid.children].forEach(c => { c.style.cssText = c.dataset.css || ''; });
       if (eb) sec.insertBefore(eb, stage);
@@ -691,15 +683,21 @@
       grid.querySelectorAll('.exp > img').forEach(im => { const w = document.createElement('span'); w.className = 'stk-ph'; im.replaceWith(w); w.appendChild(im); });
       const cards = [...grid.children], N = cards.length;
       cards.forEach(c => { c.dataset.css = c.getAttribute('style') || ''; c.classList.add('in'); });
-      let ft = 0, fc = 0, H = innerHeight;
-      const measure = () => { H = innerHeight; stage.style.height = (H + H * 1.1 * (N - 1)) + 'px'; };
+      let ft = 0, fc = 0, labH = 400;
+      const measure = () => {
+        FR.update();
+        labH = Math.max(280, Math.min(500, FR.H - FR.ctop - FR.bot));
+        grid.style.setProperty('--lab-h', labH + 'px');
+        stage.style.height = (FR.H + FR.step * (N - 1)) + 'px';
+        FR.reg(stage, labH);
+      };
       const draw = () => {
         cards.forEach((c, i) => {
           const d = i - fc;
           let y = 0, s = 1, br = 1;
-          if (d > 0) y = Math.min(1, d) * (H * 1.02);
+          if (d > 0) y = Math.min(1, d) * (labH + 12);
           else { const k = Math.max(d, -3); s = 1 + k * 0.05; br = 1 + k * 0.28; y = k * -14; }
-          c.style.transform = 'translate3d(-50%,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : '');
+          c.style.transform = 'translate3d(-50%,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
           c.style.opacity = d >= 0 ? 1 : Math.max(0, 1 + d * 1.25).toFixed(3);
           c.style.zIndex = i + 1;
           c.style.pointerEvents = Math.abs(d) < 0.3 ? 'auto' : 'none';
@@ -709,8 +707,8 @@
       const sp = { x: 0, v: 0 };
       const loop = () => { sp.x = fc; const more = springStep(sp, ft); fc = sp.x; draw(); raf = more ? requestAnimationFrame(loop) : 0; };
       const calc = () => {
-        const r = stage.getBoundingClientRect(), total = stage.offsetHeight - innerHeight;
-        ft = Math.max(0, Math.min(1, -r.top / Math.max(1, total))) * (N - 1);
+        const r = stage.getBoundingClientRect(), total = Math.max(1, FR.step * (N - 1));
+        ft = FR.dwell(Math.max(0, Math.min(1, -r.top / total)) * (N - 1));
         if (!raf) raf = requestAnimationFrame(loop);
       };
       let tk = 0;
@@ -760,65 +758,10 @@
     dispatchEvent(new Event('resize'));
   });
 
-  /* ===== вайбкодинг: вертикальное скольжение проектов при скролле ===== */
-  (function initVibeGlide() {
-    const sec = document.getElementById('vibe'), line = sec && sec.querySelector('.vc-line');
-    if (!line) return;
-    const mq = matchMedia('(min-width:901px) and (min-height:620px), (max-width:900px) and (min-height:560px)');
-    let stage = null, raf = 0, onScroll = null, onResize = null;
-    const orig = [...line.children];
-    function teardown() {
-      if (!stage) return;
-      removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); cancelAnimationFrame(raf);
-      orig.forEach(c => { c.style.cssText = c.dataset.css || ''; line.appendChild(c); });
-      if (stage._eb) sec.insertBefore(stage._eb, line);
-      stage.remove(); stage = null; sec.classList.remove('vib-on');
-    }
-    function build() {
-      if (stage) return;
-      const cards = orig, N = cards.length;
-      sec.classList.add('vib-on');
-      stage = document.createElement('div'); stage.className = 'vib-stage';
-      stage.innerHTML = '<div class="vib-pin"><div class="vib-cards"></div><div class="vib-count mono" aria-hidden="true"><b class="vib-cur">01</b><span>/' + pad(N) + '</span></div></div>';
-      const holder = stage.querySelector('.vib-cards'), cur = stage.querySelector('.vib-cur');
-      cards.forEach(c => { c.dataset.css = c.getAttribute('style') || ''; c.classList.add('in'); c.querySelectorAll('.rv').forEach(r => r.classList.add('in')); holder.appendChild(c); });
-      line.appendChild(stage);
-      const eb = sec.querySelector('.eyebrow'); if (eb) { eb.classList.add('in'); stage.querySelector('.vib-pin').insertBefore(eb, holder); stage._eb = eb; }
-      const STEP = () => innerHeight * 1.0;
-      const lerpK = (a, d) => { d = Math.max(-2, Math.min(2, d)); const k = Math.min(3, Math.floor(d + 2)), u = d + 2 - k; return a[k] + (a[k + 1] - a[k]) * u; };
-      let ft = 0, fc = 0, hs = [], H = innerHeight, active = -1;
-      const measure = () => { H = innerHeight; hs = cards.map(c => c.offsetHeight); stage.style.height = (H + STEP() * (N - 1)) + 'px'; };
-      const draw = () => {
-        const cy = H / 2 + 24;
-        cards.forEach((c, i) => {
-          const h = hs[i], d = i - fc;
-          const yP1 = (H - 120 + h / 2) - cy, yM1 = (150 - h / 2) - cy;
-          const narrow = innerWidth <= 900, top = 116 + h / 2 - H / 2;
-          const Y = narrow ? [top - 220, top - 120, top, top + 120, top + 220] : [yM1 - 150, yM1, 0, yP1, yP1 + 150].map(v => v + 24);
-          c.style.transform = 'translateY(calc(-50% + ' + lerpK(Y, d).toFixed(1) + 'px))' + (narrow ? '' : ' scale(' + lerpK([0.9, 0.95, 1, 0.95, 0.9], d).toFixed(3) + ')' + (Math.abs(d) < 1.6 ? ' ' + jelly(sp.v) : ''));
-          c.style.opacity = Math.max(0, Math.min(1, 1 - Math.abs(d) * 2.4)).toFixed(3);
-          c.style.zIndex = 20 - Math.round(Math.abs(d) * 4);
-          c.style.pointerEvents = Math.abs(d) < 0.4 ? 'auto' : 'none';
-        });
-      };
-      const sp = { x: 0, v: 0 };
-      const loop = () => { sp.x = fc; const more = springStep(sp, ft); fc = sp.x; draw(); raf = more ? requestAnimationFrame(loop) : 0; };
-      const calc = () => {
-        const r = stage.getBoundingClientRect(), total = stage.offsetHeight - innerHeight;
-        ft = Math.max(0, Math.min(1, -r.top / Math.max(1, total))) * (N - 1);
-        const a = Math.round(ft); if (a !== active) { active = a; cur.textContent = pad(a + 1); cards.forEach((c, i) => { if (i !== a && c.classList.contains('open')) c.querySelector('.vc-more').click(); }); }
-        if (!raf) raf = requestAnimationFrame(loop);
-      };
-      let tk = 0;
-      onScroll = () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; calc(); }); };
-      onResize = () => { measure(); draw(); };
-      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
-      measure(); calc(); fc = ft; draw();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
-    }
-    const sync = () => { if (!RM && mq.matches) build(); else teardown(); };
-    mq.addEventListener('change', sync); sync();
-  })();
+  /* ===== вайбкодинг: те же правила, что у опыта и отзывов ===== */
+  pinnedCards({ id: 'vibe', line: '.vc-line', p: 'vib', on: 'vib-on', cx: false,
+    mq: '(min-width:901px) and (min-height:620px), (max-width:900px) and (min-height:560px)',
+    onActive: (a, cards) => cards.forEach((c, i) => { if (i !== a && c.classList.contains('open')) c.querySelector('.vc-more').click(); }) });
 
 
   /* ===== 3D-фигура на старте: металлик, реагирует на мышь ===== */

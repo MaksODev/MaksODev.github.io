@@ -1821,3 +1821,35 @@ nav#mainNav a{font-family:var(--fb);font-size:14px;font-weight:500;letter-spacin
 .h-actions .lang-btn{line-height:37px!important}
 @media(max-width:900px){.vc-info .btn-row>*{font-size:11px!important}.vc-info .btn-row>a{padding-left:12px!important;padding-right:12px!important}.vc-info .btn-row>.vc-more{padding-left:18px!important;padding-right:18px!important}}
 @media(max-width:400px){.vc-info .btn-row>*{letter-spacing:.07em!important}}
+
+/* ===================== ЕДИНАЯ РАСКЛАДКА ЗАКРЕПЛЁННЫХ БЛОКОВ =====================
+   Все блоки со сменой карточек устроены одинаково: подпись раздела на одной высоте, под ней через
+   одинаковый отступ начинается контент, шаг прокрутки и расстояние до следующего блока общие.
+   Числа задаёт scripts.js (FR) и выставляет в переменных --eb-top, --ctop, --H, --sec, --bot, --avail. */
+:root{--hdr:64px;--eb-top:88px;--ctop:152px;--H:100svh;--bot:56px;--sec:128px;--avail:calc(100svh - 208px)}
+.cs-pin,.xp-pin,.stk-pin,.vib-pin{position:sticky;top:0;height:var(--H)!important}
+.cs-pin .eyebrow,.xp-pin .eyebrow,.stk-pin .eyebrow,.vib-pin .eyebrow{position:absolute;left:0;top:var(--eb-top)!important;height:24px;margin:0!important;z-index:30;opacity:1!important}
+.xp-count,.vib-count,.cs-count{position:absolute;left:auto!important;right:0;bottom:auto!important;top:calc(var(--eb-top) - 8px)!important;z-index:30;display:flex;align-items:baseline;gap:6px;color:var(--ink2);mix-blend-mode:normal!important}
+.cs-count{font-family:var(--fm);font-weight:400;line-height:1}
+.cs-count .cs-cur{font-family:var(--fd);font-weight:700;font-size:clamp(36px,4.5vw,64px)!important;color:var(--ink)!important;line-height:.9}
+.cs-count .cs-roll i,.cs-count .cs-tot{color:var(--ink)!important}
+.cs-count .cs-tot{color:var(--ink2)!important;font-size:13px}
+.xp-hint,.cs-hint{display:none!important}
+.xp-stage,.stk-stage,.vib-stage,.cs-stage{margin-bottom:0}
+.cs-stage{margin-top:max(0px,calc(var(--sec) - var(--eb-top) - 24px))!important}
+.cs-metas{opacity:var(--tf,1)}
+@media(max-width:900px){.cs-items{opacity:var(--tf,1)}}
+.after-pin .eyebrow{margin-top:0!important}
+/* карточки опыта, отзывов и вайбкодинга: верх по линии контента */
+.xp-on .xp-line .xp-card,.xp-on .rec-grid .rec,.vib-on .vc-line .vc{top:var(--ctop)!important;transform-origin:50% 0}
+/* концепты: окно карточек начинается на той же линии, высоту задаёт скрипт */
+.stk-on .stk-pin .exp-grid{top:var(--ctop)!important;bottom:auto!important;height:var(--lab-h,420px)!important;overflow:clip}
+.stk-on .stk-pin .exp,.stk-on .stk-pin .exp-cta{top:0!important;bottom:auto!important;height:100%!important}
+/* кейсы: содержимое начинается на той же линии */
+.cs-pin{padding:var(--ctop) 0 0!important;align-content:start!important}
+#cases .eyebrow{opacity:1!important}
+/* вайбкодинг: без собственных отступов и подложки */
+#vibe,#vibe.vib-on{padding-block:0!important;background:none!important;z-index:auto!important}
+.vib-on .vc-phone{width:clamp(112px,calc((var(--avail) - 285px) * .462),200px)!important}
+.vib-on .vm-fit{width:min(100%,calc((var(--avail) - 285px) * 1.2727))!important}
+.vib-on .vc.open .vc-info{max-height:var(--avail)!important}
