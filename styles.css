@@ -1627,7 +1627,7 @@ a:focus-visible,button:focus-visible{outline:2px solid transparent;outline-offse
 
 /* ===== первый экран кейса: текст + живой макет сверху, метрики и роль снизу — всё на одном экране ===== */
 .case-head.hero2{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;gap:clamp(14px,2.4vh,28px);padding-top:calc(64px + clamp(14px,2.4vh,32px));padding-bottom:clamp(14px,2.4vh,28px)}
-.hero2 .ch-top{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:center;min-height:0}
+.hero2 .ch-top{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(40px,5vw,88px);align-items:center;min-height:0}
 .hero2 .ch-text{min-width:0}
 .hero2 .crumb{row-gap:8px}
 .hero2 h1{font-size:clamp(28px,min(2.8vw,5.2vh),50px)!important;line-height:1.08;margin:clamp(12px,2.2vh,24px) 0 0;max-width:none;overflow-wrap:break-word}
@@ -1643,14 +1643,14 @@ a:focus-visible,button:focus-visible{outline:2px solid transparent;outline-offse
 .hero2 .facts,.hero2>.meta4{margin:0;flex:none}
 .hero2 .facts .impact>div{padding:clamp(12px,2vh,22px) clamp(14px,1.6vw,24px)}
 .hero2 .facts .impact b{font-size:clamp(20px,min(2.1vw,3.6vh),32px)}
-.hero2 .facts .impact span{margin-top:6px;font-size:clamp(12px,1.75vh,13.5px);line-height:1.4;max-width:34ch}
+.hero2 .facts .impact span{margin-top:6px;font-size:clamp(12px,1.75vh,13.5px);line-height:1.4;max-width:34ch;white-space:pre-line}
 .hero2 .facts .meta4 div{padding:clamp(9px,1.4vh,14px) clamp(14px,1.6vw,24px)}
 .hero2 .facts .meta4 b{margin-bottom:3px}
 .hero2 .facts .meta4 span{font-size:clamp(12.5px,1.8vh,14px);line-height:1.35}
 .hero2 .facts .case-note{padding-block:7px}
 @media(max-width:980px){
   .case-head.hero2{min-height:0;gap:22px}
-  .hero2 .ch-top{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero2 .ch-top{grid-template-columns:minmax(0,1fr);gap:clamp(32px,7vw,48px)}
   .hero2 h1{font-size:clamp(28px,6.4vw,52px)!important}
   .hero2 .lead{font-size:16px}
   .hero2 .ch-mock{justify-content:center}
@@ -1658,7 +1658,24 @@ a:focus-visible,button:focus-visible{outline:2px solid transparent;outline-offse
   .hero2 .facts .impact b{font-size:clamp(20px,5.2vw,30px)}
   .hero2 .facts .impact span{font-size:13px}
 }
-@media(max-width:640px){.hero2 .btn-row>*{justify-content:center;width:100%}.hero2 h1{font-size:clamp(26px,8vw,40px)!important}}
+@media(max-width:640px){
+  .hero2 .btn-row>*{justify-content:center;width:100%}
+  .hero2 .ch-text{text-align:center}
+  .hero2 .crumb{justify-content:center}
+  .hero2 h1{font-size:clamp(26px,8vw,40px)!important;text-wrap:balance}
+  .hero2 .lead{max-width:38ch;margin-inline:auto;text-align:left}
+  .hero2 .btn-row{justify-content:center}
+  .hero2 .facts{margin-top:8px;border:0;background:none}
+  .hero2 .facts .impact{grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .hero2 .facts .impact>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:15px 16px!important;margin:0;border:0!important;border-bottom:1px solid var(--line)!important}
+  .hero2 .facts .impact>div:last-child{border-bottom:0!important}
+  .hero2 .facts .impact b{font-size:22px;line-height:1.15}
+  .hero2 .facts .impact span{margin:0;max-width:42ch;font-size:13px;line-height:1.45;white-space:pre-line}
+  .hero2 .facts .meta4,.hero2>.meta4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0;border:0;background:none}
+  .hero2 .facts .meta4 div,.hero2>.meta4 div{min-width:0;padding:12px!important;border:1px solid var(--line)!important;border-radius:14px;background:rgba(255,255,255,.025)}
+  .hero2 .facts .meta4 b,.hero2>.meta4 b{font-size:9px}
+  .hero2 .facts .meta4 span,.hero2>.meta4 span{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+}
 @media(min-width:981px) and (max-height:620px){.case-head.hero2{min-height:0}.hero2 .ch-frame{width:min(100%,420px)}}
 @media print{.case-head.hero2{min-height:0}.hero2 .ch-mock{display:none}}
 @media(min-width:981px){.hero2 .btn-row{gap:10px}.hero2 .btn-row>*{padding:13px 18px;letter-spacing:.1em}.hero2 .demo-btn{padding-block:15px}}
@@ -1850,6 +1867,8 @@ nav#mainNav a{font-family:var(--fb);font-size:14px;font-weight:500;letter-spacin
 #cases .eyebrow{opacity:1!important}
 /* вайбкодинг: без собственных отступов и подложки */
 #vibe,#vibe.vib-on{padding-block:0!important;background:none!important;z-index:auto!important}
-.vib-on .vc-phone{width:clamp(112px,calc((var(--avail) - 285px) * .462),200px)!important}
-.vib-on .vm-fit{width:min(100%,calc((var(--avail) - 285px) * 1.2727))!important}
+.vib-on .vc-phone{width:clamp(160px,calc((var(--avail) - 72px) * .462),260px)!important}
+.vib-on .vm-fit{width:min(100%,680px,calc((var(--avail) - 48px) * 1.2727))!important}
 .vib-on .vc.open .vc-info{max-height:var(--avail)!important}
+@media(max-width:900px){
+}
