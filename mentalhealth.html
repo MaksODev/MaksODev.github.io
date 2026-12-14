@@ -1,72 +1,66 @@
 <!doctype html>
-<html data-case="mentalhealth" lang="ru" id="top">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Приложение для консультаций с психологами — Максим Овсяников</title>
-    <meta name="description" content="помочь человеку в 2–3 клика получить квалифицированную психологическую помощь в чате, по аудио или видео. Прошёл путь от интервью и конкурентного анализа до CJM, структуры, вайрфреймов и…" />
-    <meta property="og:title" content="Приложение для консультаций с психологами — Максим Овсяников" />
-    <meta property="og:description" content="помочь человеку в 2–3 клика получить квалифицированную психологическую помощь в чате, по аудио или видео. Прошёл путь от интервью и конкурентного анализа до CJM, структуры, вайрфреймов и…" />
-    <meta property="og:image" content="https://maksodev.github.io/images/mh-card.webp" />
-    <meta property="og:url" content="https://maksodev.github.io/mentalhealth.html" />
-    <meta property="og:type" content="article" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Приложение для консультаций с психологами — Максим Овсяников" />
-    <meta name="twitter:description" content="помочь человеку в 2–3 клика получить квалифицированную психологическую помощь в чате, по аудио или видео. Прошёл путь от интервью и конкурентного анализа до CJM, структуры, вайрфреймов и…" />
-    <meta name="twitter:image" content="https://maksodev.github.io/images/mh-card.webp" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>html{background:#0D0D0C}</style>
-    <link rel="stylesheet" href="styles.css?v=1796260000" />
-  </head>
-  <body>
-    <div class="progress" id="progress"></div>
-    <div class="toast" id="toast" role="status"></div>
-    <div class="cur-dot" aria-hidden="true"></div>
-    <div class="cur-ring" aria-hidden="true"></div>
-    <header id="hdr">
-      <div class="wrap h-in">
-        <a class="logo" href="index.html" aria-label="Максим Овсяников — главная"><img class="logo-mark" src="images/logo-3d.png" alt="" width="40" height="40" /><span class="wm" aria-hidden="true"><i class="wm-o"></i>vsyanikov<i class="wm-px"></i></span></a>
-        <nav id="mainNav" aria-label="Навигация">
-          <a href="index.html#cases" data-i18n="n1">Кейсы</a>
-          <a href="index.html#labs" data-i18n="n3">Концепты</a>
-          <a href="index.html#exp" data-i18n="n2">Опыт</a>
-          <a href="index.html#recs" data-i18n="n7">Отзывы</a>
-          <a href="index.html#contact" data-i18n="n5">Контакты</a>
-        </nav>
-        <div class="h-actions">
-          <a class="h-cta" href="index.html#contact" data-i18n="wr">Написать</a>
-          <button class="lang-btn" id="langToggle" aria-label="Switch language">
-            EN
-          </button>
-          <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </header>
-    <main id="caseRoot"></main>
-    <footer>
-          <div class="wrap bar">
-            <span data-i18n="f1">© 2026 Максим Овсяников</span>
-            
-            <button class="to-top" id="toTop" data-i18n="f3">Наверх ↑</button>
-          </div>
-        </footer>
-    <script src="i18n.js?v=1796260000"></script>
-    <script src="projects.js?v=1796260000"></script>
-    <script src="cover-anim.js?v=1796260000"></script>
-    <script src="scripts.js?v=1796260000"></script>
-  </body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выбор психолога онлайн — Mental Health · Максим Овсяников</title><meta name="description" content="Дизайн мобильного сервиса для выбора специалиста, записи и консультаций.">
+<link rel="canonical" href="https://maksodev.github.io/mentalhealth.html"><link rel="alternate" hreflang="ru" href="https://maksodev.github.io/mentalhealth.html"><link rel="alternate" hreflang="en" href="https://maksodev.github.io/mentalhealth-en.html">
+<meta property="og:title" content="Выбор психолога онлайн — Mental Health · Максим Овсяников"><meta property="og:description" content="Дизайн мобильного сервиса для выбора специалиста, записи и консультаций."><meta property="og:image" content="https://maksodev.github.io/images/editorial-mentalhealth-wide.jpg"><meta property="og:url" content="https://maksodev.github.io/mentalhealth.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico"><link rel="preload" href="images/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="editorial.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Выбор психолога онлайн — Mental Health · Максим Овсяников","author":{"@type":"Person","name":"Максим Овсяников"},"image":"https://maksodev.github.io/images/editorial-mentalhealth-wide.jpg","url":"https://maksodev.github.io/mentalhealth.html","description":"Дизайн мобильного сервиса для выбора специалиста, записи и консультаций."}</script>
+<script defer src="editorial.js"></script></head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header><a class="brand" href="index.html" aria-label="Максим Овсяников"><img src="images/logo-3d.png" width="44" height="44" alt=""></a><nav id="menu"><a href="index.html#cases">Проекты</a>
+<a href="index.html#exp">Опыт</a>
+<a href="index.html#vibe">Эксперименты</a>
+<a href="index.html#recs">Отзывы</a></nav>
+<a class="language" href="mentalhealth-en.html" hreflang="en">EN</a><a class="contact" href="#contact">Связаться ↗</a><button aria-controls="menu" aria-expanded="false" id="toggle">Меню</button></header>
+<main id="main"><article class="story story-mentalhealth">
+ <section class="opening"><a href="index.html#cases">← Все проекты</a><div class="by">Mental Health · Дизайн-проект · без данных запуска</div>
+ <h1>Выбор психолога онлайн</h1><div class="split"><p>Дизайн мобильного сервиса для выбора специалиста, записи и консультаций.</p><div class="metric"><strong>2–3 клика</strong><span>От запуска приложения до консультации
+(критерий проекта)</span></div></div>
+ <img class="cover" width="2000" height="1000" src="images/editorial-mentalhealth-wide.webp" srcset="images/editorial-mentalhealth-wide-sm.webp 1000w, images/editorial-mentalhealth-wide.webp 2000w" sizes="96vw" fetchpriority="high" alt="Выбор психолога онлайн">
+ <dl><div><dt>Роль</dt><dd>Product Designer</dd></div>
+<div><dt>Период</dt><dd>2021</dd></div>
+<div><dt>Команда</dt><dd>дизайнер + аналитик + разработка</dd></div>
+<div><dt>Индустрия</dt><dd>Health tech · B2C · Mobile</dd></div></dl>
+ <div class="actions"><a class="button" href="proto/index.html?case=mentalhealth">Открыть прототип ↗</a><button class="print">Печать / PDF</button></div></section>
+ <section class="brief split"><div><h2>Задача</h2><p>В интервью пользователи говорили, что им не хватает фильтров и информации о специалистах. Нужно было дать достаточно оснований для выбора и сохранить короткий путь к разговору.</p></div><div><h2>Мой вклад</h2><ul><li>Исследования: интервью по 16 вопросам, портрет аудитории и персона «Юлия».</li>
+<li>Конкурентный анализ по 70+ функциям и список функций MVP.</li>
+<li>CJM, структура сервиса, функциональный прототип и вайрфреймы.</li>
+<li>UI всех 57 экранов и состояний.</li></ul></div></section>
+ <nav class="contents"><a href="#part0">01 · Как люди выбирают специалиста ↓</a>
+<a href="#part1">02 · Путь от первого входа до записи ↓</a>
+<a href="#part2">03 · Что видно до и после оплаты ↓</a>
+<a href="#part3">04 · Повторная консультация ↓</a></nav>
+ <section class="chapter" id="part0"><div class="split"><h2><span class="chapter-number" aria-hidden="true">01</span>Как люди выбирают специалиста</h2><div><p>Я сопоставил интервью с анализом более 70 функций конкурентов. Основные параметры попали в фильтр, подробности об опыте и методах — в профиль.</p>
+ <details><summary>Что оставить в фильтре?</summary><p>Много параметров на экране · компактный фильтр, остальное в карточке</p></details></div></div>
+ <figure><a class="zoom" href="images/mh-r2.webp" aria-label="Увеличить · Социально-демографический портрет, интервью и персона"><img loading="lazy" src="images/mh-r2.webp" width="1600" height="1833" alt="Социально-демографический портрет, интервью и персона"></a><figcaption>Социально-демографический портрет, интервью и персона</figcaption></figure><details class="gallery"><summary><span>Ещё экраны (3)</span><span>Свернуть</span></summary><div class="pair"><figure><a class="zoom" href="images/mh-competitors.webp" aria-label="Увеличить · Анализ функций конкурентов"><img loading="lazy" src="images/mh-competitors.webp" width="1252" height="1254" alt="Анализ функций конкурентов"></a><figcaption>Анализ функций конкурентов</figcaption></figure>
+<figure><a class="zoom" href="images/mh-summary.webp" aria-label="Увеличить · Сводный анализ функций и их ценности"><img loading="lazy" src="images/mh-summary.webp" width="1126" height="1600" alt="Сводный анализ функций и их ценности"></a><figcaption>Сводный анализ функций и их ценности</figcaption></figure>
+<figure><a class="zoom" href="images/mh-r1.webp" aria-label="Увеличить · Краткая информация о сервисе, проблема, пожелания и технические аспекты"><img loading="lazy" src="images/mh-r1.webp" width="1600" height="532" alt="Краткая информация о сервисе, проблема, пожелания и технические аспекты"></a><figcaption>Краткая информация о сервисе, проблема, пожелания и технические аспекты</figcaption></figure></div></details></section>
+<section class="chapter" id="part1"><div class="split"><h2><span class="chapter-number" aria-hidden="true">02</span>Путь от первого входа до записи</h2><div><p>Карта пути связывает регистрацию, оплату и отзыв. Для входа достаточно номера телефона.</p>
+ <details><summary>Какие данные нужны при входе?</summary><p>Развёрнутая регистрация · вход по номеру телефона</p></details></div></div>
+ <figure><a class="zoom" href="images/mh-cjm.webp" aria-label="Увеличить · CJM: путь пользователя от онбординга до отзыва"><img loading="lazy" src="images/mh-cjm.webp" width="1600" height="505" alt="CJM: путь пользователя от онбординга до отзыва"></a><figcaption>CJM: путь пользователя от онбординга до отзыва</figcaption></figure><details class="gallery"><summary><span>Ещё экраны (5)</span><span>Свернуть</span></summary><div class="pair"><figure><a class="zoom" href="images/mh-ia.webp" aria-label="Увеличить · Структура сервиса и функциональный прототип"><img loading="lazy" src="images/mh-ia.webp" width="1600" height="823" alt="Структура сервиса и функциональный прототип"></a><figcaption>Структура сервиса и функциональный прототип</figcaption></figure>
+<figure><a class="zoom" href="images/mh-wire-all.webp" aria-label="Увеличить · Все вайрфреймы сервиса на одном экране: 75 экранов и состояний"><img loading="lazy" src="images/mh-wire-all.webp" width="1600" height="1111" alt="Все вайрфреймы сервиса на одном экране: 75 экранов и состояний"></a><figcaption>Все вайрфреймы сервиса на одном экране: 75 экранов и состояний</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-1.webp" aria-label="Увеличить · Первый вход: заставка и обучение"><img loading="lazy" src="images/mh-board-1.webp" width="1600" height="878" alt="Первый вход: заставка и обучение"></a><figcaption>Первый вход: заставка и обучение</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-2.webp" aria-label="Увеличить · Регистрация: номер телефона и код из смс"><img loading="lazy" src="images/mh-board-2.webp" width="1600" height="878" alt="Регистрация: номер телефона и код из смс"></a><figcaption>Регистрация: номер телефона и код из смс</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-3.webp" aria-label="Увеличить · Данные профиля, выбор пола и успешная регистрация"><img loading="lazy" src="images/mh-board-3.webp" width="1600" height="878" alt="Данные профиля, выбор пола и успешная регистрация"></a><figcaption>Данные профиля, выбор пола и успешная регистрация</figcaption></figure></div></details></section>
+<section class="chapter" id="part2"><div class="split"><h2><span class="chapter-number" aria-hidden="true">03</span>Что видно до и после оплаты</h2><div><p>До записи можно проверить квалификацию специалиста. После оплаты важны понятные состояния ожидания и перехода к чату или звонку.</p>
+ </div></div>
+ <figure><a class="zoom" href="images/mh-board-4.webp" aria-label="Увеличить · Выбор врача: Live-режим, по записи и фильтр"><img loading="lazy" src="images/mh-board-4.webp" width="1600" height="995" alt="Выбор врача: Live-режим, по записи и фильтр"></a><figcaption>Выбор врача: Live-режим, по записи и фильтр</figcaption></figure><details class="gallery"><summary><span>Ещё экраны (6)</span><span>Свернуть</span></summary><div class="pair"><figure><a class="zoom" href="images/mh-board-4b.webp" aria-label="Увеличить · Карточка врача: о себе, методы, образование, отзывы и запись"><img loading="lazy" src="images/mh-board-4b.webp" width="1600" height="878" alt="Карточка врача: о себе, методы, образование, отзывы и запись"></a><figcaption>Карточка врача: о себе, методы, образование, отзывы и запись</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-5.webp" aria-label="Увеличить · Формат общения, дата, время и способ оплаты"><img loading="lazy" src="images/mh-board-5.webp" width="1600" height="1013" alt="Формат общения, дата, время и способ оплаты"></a><figcaption>Формат общения, дата, время и способ оплаты</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-6.webp" aria-label="Увеличить · Добавление карты, проверка и успешная оплата"><img loading="lazy" src="images/mh-board-6.webp" width="1600" height="742" alt="Добавление карты, проверка и успешная оплата"></a><figcaption>Добавление карты, проверка и успешная оплата</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-7.webp" aria-label="Увеличить · Ожидание специалиста и чат"><img loading="lazy" src="images/mh-board-7.webp" width="1600" height="878" alt="Ожидание специалиста и чат"></a><figcaption>Ожидание специалиста и чат</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-8.webp" aria-label="Увеличить · Видеозвонок, завершение, оценка и избранное"><img loading="lazy" src="images/mh-board-8.webp" width="1600" height="878" alt="Видеозвонок, завершение, оценка и избранное"></a><figcaption>Видеозвонок, завершение, оценка и избранное</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-9.webp" aria-label="Увеличить · Файлы, история чата и заключение врача"><img loading="lazy" src="images/mh-board-9.webp" width="1600" height="878" alt="Файлы, история чата и заключение врача"></a><figcaption>Файлы, история чата и заключение врача</figcaption></figure></div></details></section>
+<section class="chapter" id="part3"><div class="split"><h2><span class="chapter-number" aria-hidden="true">04</span>Повторная консультация</h2><div><p>Профиль хранит историю записей и позволяет перенести встречу. В проекте 57 финальных экранов и состояний. Данных о запуске нет.</p>
+ <details><summary>Сколько данных хранить в профиле?</summary><p>Полный профиль · минимум данных</p></details></div></div>
+ <div class="consultation"><figure><a class="zoom" href="images/mh-s-doctors.webp" aria-label="Увеличить · Выбор врача"><img loading="lazy" src="images/mh-s-doctors.webp" width="375" height="812" alt="Выбор врача"></a><figcaption>Выбор врача</figcaption></figure><figure><a class="zoom" href="images/mh-s-consult.webp" aria-label="Увеличить · Мои консультации"><img loading="lazy" src="images/mh-s-consult.webp" width="375" height="812" alt="Мои консультации"></a><figcaption>Мои консультации</figcaption></figure><figure><a class="zoom" href="images/mh-s-call.webp" aria-label="Увеличить · Видеозвонок"><img loading="lazy" src="images/mh-s-call.webp" width="375" height="812" alt="Видеозвонок"></a><figcaption>Видеозвонок</figcaption></figure></div><details class="gallery"><summary><span>Ещё экраны (4)</span><span>Свернуть</span></summary><div class="pair"><figure><a class="zoom" href="images/mh-board-10.webp" aria-label="Увеличить · Мои консультации и карточки консультаций"><img loading="lazy" src="images/mh-board-10.webp" width="1600" height="742" alt="Мои консультации и карточки консультаций"></a><figcaption>Мои консультации и карточки консультаций</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-11.webp" aria-label="Увеличить · Отмена, перенос, смена даты и чек об оплате"><img loading="lazy" src="images/mh-board-11.webp" width="1600" height="742" alt="Отмена, перенос, смена даты и чек об оплате"></a><figcaption>Отмена, перенос, смена даты и чек об оплате</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-12.webp" aria-label="Увеличить · Профиль, избранные врачи и промокоды"><img loading="lazy" src="images/mh-board-12.webp" width="1600" height="742" alt="Профиль, избранные врачи и промокоды"></a><figcaption>Профиль, избранные врачи и промокоды</figcaption></figure>
+<figure><a class="zoom" href="images/mh-board-13.webp" aria-label="Увеличить · Настройки уведомлений, редактирование профиля и статьи"><img loading="lazy" src="images/mh-board-13.webp" width="1600" height="1032" alt="Настройки уведомлений, редактирование профиля и статьи"></a><figcaption>Настройки уведомлений, редактирование профиля и статьи</figcaption></figure></div></details></section>
+ <section class="results"><h2>Объём проекта</h2>
+ <div class="grid outcomes"><div class="metric"><strong>57</strong><span>экранов и состояний: от регистрации до чека и статей</span></div>
+<div class="metric"><strong>70+</strong><span>функций сравнил с тремя конкурентами</span></div></div><p class="lesson">Я начал с ожидания, ошибок и подтверждений. Пока идёт проверка карты или подключается специалист, человеку важно понимать, что происходит.</p></section>
+ <section class="next"><a href="index.html#cases">← Все проекты</a>
+    <a class="onward" href="bcs.html"><div><small>Следующий проект · BCS Fintech</small><h2>Платформа для финансовых советников ↗</h2></div><img class="cover" width="1600" height="1000" src="images/editorial-bcs.webp" srcset="images/editorial-bcs-sm.webp 800w, images/editorial-bcs.webp 1600w" sizes="(max-width:1020px) 94vw, 34vw" loading="lazy" alt="Платформа для финансовых советников"></a></section></article></main>
+<footer id="contact"><div><a class="signature" href="index.html" aria-label="Максим Овсяников"><img width="256" height="256" src="images/logo-3d.png" alt="">Максим<br>Овсяников</a><h2>Обсудим работу?</h2><a href="mailto:ovsyanikov_design@mail.ru">ovsyanikov_design@mail.ru</a><nav><a href="https://t.me/maksimdesign">Telegram ↗</a><a href="https://www.linkedin.com/in/maksim-ovsyanikov-11b273111/">LinkedIn ↗</a><a download href="CV.pdf">Скачать CV ↓</a><a href="#main">Наверх ↑</a></nav></div></footer>
+<dialog class="viewer" aria-label="Просмотр изображения"><div class="viewer-actions"><button class="scale">Увеличить</button><button autofocus>Закрыть ×</button></div><div><img alt=""></div></dialog></body></html>

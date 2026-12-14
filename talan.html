@@ -1,72 +1,47 @@
 <!doctype html>
-<html data-case="talan" lang="ru" id="top">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Инвестиции в недвижимость с нуля — Максим Овсяников</title>
-    <meta name="description" content="запустить инвестиции в недвижимость как цифровой продукт с нуля. Спроектировал масштабируемые сценарии web и мобайла, собрал компонентную дизайн-систему и довёл сервис до первых…" />
-    <meta property="og:title" content="Инвестиции в недвижимость с нуля — Максим Овсяников" />
-    <meta property="og:description" content="запустить инвестиции в недвижимость как цифровой продукт с нуля. Спроектировал масштабируемые сценарии web и мобайла, собрал компонентную дизайн-систему и довёл сервис до первых…" />
-    <meta property="og:image" content="https://maksodev.github.io/images/talan-card.webp" />
-    <meta property="og:url" content="https://maksodev.github.io/talan.html" />
-    <meta property="og:type" content="article" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Инвестиции в недвижимость с нуля — Максим Овсяников" />
-    <meta name="twitter:description" content="запустить инвестиции в недвижимость как цифровой продукт с нуля. Спроектировал масштабируемые сценарии web и мобайла, собрал компонентную дизайн-систему и довёл сервис до первых…" />
-    <meta name="twitter:image" content="https://maksodev.github.io/images/talan-card.webp" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>html{background:#0D0D0C}</style>
-    <link rel="stylesheet" href="styles.css?v=1796260000" />
-  </head>
-  <body>
-    <div class="progress" id="progress"></div>
-    <div class="toast" id="toast" role="status"></div>
-    <div class="cur-dot" aria-hidden="true"></div>
-    <div class="cur-ring" aria-hidden="true"></div>
-    <header id="hdr">
-      <div class="wrap h-in">
-        <a class="logo" href="index.html" aria-label="Максим Овсяников — главная"><img class="logo-mark" src="images/logo-3d.png" alt="" width="40" height="40" /><span class="wm" aria-hidden="true"><i class="wm-o"></i>vsyanikov<i class="wm-px"></i></span></a>
-        <nav id="mainNav" aria-label="Навигация">
-          <a href="index.html#cases" data-i18n="n1">Кейсы</a>
-          <a href="index.html#labs" data-i18n="n3">Концепты</a>
-          <a href="index.html#exp" data-i18n="n2">Опыт</a>
-          <a href="index.html#recs" data-i18n="n7">Отзывы</a>
-          <a href="index.html#contact" data-i18n="n5">Контакты</a>
-        </nav>
-        <div class="h-actions">
-          <a class="h-cta" href="index.html#contact" data-i18n="wr">Написать</a>
-          <button class="lang-btn" id="langToggle" aria-label="Switch language">
-            EN
-          </button>
-          <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </header>
-    <main id="caseRoot"></main>
-    <footer>
-          <div class="wrap bar">
-            <span data-i18n="f1">© 2026 Максим Овсяников</span>
-            
-            <button class="to-top" id="toTop" data-i18n="f3">Наверх ↑</button>
-          </div>
-        </footer>
-    <script src="i18n.js?v=1796260000"></script>
-    <script src="projects.js?v=1796260000"></script>
-    <script src="cover-anim.js?v=1796260000"></script>
-    <script src="scripts.js?v=1796260000"></script>
-  </body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talan Invest — Talan · Максим Овсяников</title><meta name="description" content="Как объяснить доходность и сроки выплат тем, кто впервые вкладывает деньги в недвижимость.">
+<link rel="canonical" href="https://maksodev.github.io/talan.html"><link rel="alternate" hreflang="ru" href="https://maksodev.github.io/talan.html"><link rel="alternate" hreflang="en" href="https://maksodev.github.io/talan-en.html">
+<meta property="og:title" content="Talan Invest — Talan · Максим Овсяников"><meta property="og:description" content="Как объяснить доходность и сроки выплат тем, кто впервые вкладывает деньги в недвижимость."><meta property="og:image" content="https://maksodev.github.io/images/editorial-talan-wide.jpg"><meta property="og:url" content="https://maksodev.github.io/talan.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico"><link rel="preload" href="images/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="editorial.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Talan Invest — Talan · Максим Овсяников","author":{"@type":"Person","name":"Максим Овсяников"},"image":"https://maksodev.github.io/images/editorial-talan-wide.jpg","url":"https://maksodev.github.io/talan.html","description":"Как объяснить доходность и сроки выплат тем, кто впервые вкладывает деньги в недвижимость."}</script>
+<script defer src="editorial.js"></script></head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header><a class="brand" href="index.html" aria-label="Максим Овсяников"><img src="images/logo-3d.png" width="44" height="44" alt=""></a><nav id="menu"><a href="index.html#cases">Проекты</a>
+<a href="index.html#exp">Опыт</a>
+<a href="index.html#vibe">Эксперименты</a>
+<a href="index.html#recs">Отзывы</a></nav>
+<a class="language" href="talan-en.html" hreflang="en">EN</a><a class="contact" href="#contact">Связаться ↗</a><button aria-controls="menu" aria-expanded="false" id="toggle">Меню</button></header>
+<main id="main"><article class="story story-talan">
+ <section class="opening"><a href="index.html#cases">← Все проекты</a><div class="by">Talan · Выпущено</div>
+ <h1>Talan Invest</h1><div class="split"><p>Как объяснить доходность и сроки выплат тем, кто впервые вкладывает деньги в недвижимость.</p><div class="metric"><strong>1,8% → 4,3%</strong><span>Конверсия в первую инвестицию</span></div></div>
+ <img class="cover" width="2000" height="1000" src="images/editorial-talan-wide.webp" srcset="images/editorial-talan-wide-sm.webp 1000w, images/editorial-talan-wide.webp 2000w" sizes="96vw" fetchpriority="high" alt="Talan Invest">
+ <dl><div><dt>Роль</dt><dd>UX/UI-дизайнер</dd></div>
+<div><dt>Период</dt><dd>07.2020 — 11.2022</dd></div>
+<div><dt>Масштаб</dt><dd>Запуск 0→1 · экосистема</dd></div>
+<div><dt>Индустрия</dt><dd>Недвижимость · PropTech</dd></div></dl>
+ <div class="actions"><a class="button" href="proto/index.html?case=talan">Открыть прототип ↗</a><button class="print">Печать / PDF</button></div></section>
+ <section class="brief split"><div><h2>Задача</h2><p>На старте мы объясняли весь продукт сразу. Конверсия не росла. Сократили знакомство до трёх шагов и перенесли пояснения туда, где инвестор принимает решение.</p></div><div><h2>Мой вклад</h2><ul><li>Единственный дизайнер запуска инвест-платформы.</li>
+<li>Весь цикл: исследования, сценарии, UI, компонентная библиотека.</li>
+<li>Внедрил дизайн-систему на всю экосистему и участвовал в привлечении первых пользователей.</li></ul></div></section>
+ <nav class="contents"><a href="#part0">01 · Меньше объяснений на входе ↓</a>
+<a href="#part1">02 · Из чего складывается доход ↓</a>
+<a href="#part2">03 · Компоненты первой версии ↓</a></nav>
+ <section class="chapter" id="part0"><div class="split"><h2><span class="chapter-number" aria-hidden="true">01</span>Меньше объяснений на входе</h2><div><p>Проверяли отдельные сценарии, чтобы быстрее находить непонятные шаги. Сквозной путь потребовал отдельного внимания.</p>
+ <details><summary>Что проверять на прототипе?</summary><p>Полные пользовательские пути · отдельные сценарии</p></details></div></div>
+ <figure><a class="zoom" href="images/talan-board-1.webp" aria-label="Увеличить · Вход и регистрация: загрузка, создание аккаунта, пароль"><img loading="lazy" src="images/talan-board-1.webp" width="1600" height="878" alt="Вход и регистрация: загрузка, создание аккаунта, пароль"></a><figcaption>Вход и регистрация: загрузка, создание аккаунта, пароль</figcaption></figure></section>
+<section class="chapter" id="part1"><div class="split"><h2><span class="chapter-number" aria-hidden="true">02</span>Из чего складывается доход</h2><div><p>Рядом с итоговой суммой оставили график выплат. Инвестор может сопоставить ожидаемый доход со сроками.</p>
+ <details><summary>Достаточно ли одной цифры?</summary><p>Одна цифра на экране · график и цифра вместе</p></details></div></div>
+ <div class="payouts"><figure><a class="zoom" href="images/talan-s-fin.webp" aria-label="Увеличить · Баланс и предложения"><img loading="lazy" src="images/talan-s-fin.webp" width="375" height="812" alt="Баланс и предложения"></a><figcaption>Баланс и предложения</figcaption></figure><figure><a class="zoom" href="images/talan-s-graph.webp" aria-label="Увеличить · Выплаты по месяцам"><img loading="lazy" src="images/talan-s-graph.webp" width="375" height="812" alt="Выплаты по месяцам"></a><figcaption>Выплаты по месяцам</figcaption></figure></div><details class="gallery"><summary><span>Ещё экраны (2)</span><span>Свернуть</span></summary><div class="pair"><figure><a class="zoom" href="images/talan-board-2.webp" aria-label="Увеличить · Face ID, финансы и график выплат"><img loading="lazy" src="images/talan-board-2.webp" width="1600" height="878" alt="Face ID, финансы и график выплат"></a><figcaption>Face ID, финансы и график выплат</figcaption></figure>
+<figure><a class="zoom" href="images/talan-board-4.webp" aria-label="Увеличить · Статус квалифицированного инвестора и карточка объекта"><img loading="lazy" src="images/talan-board-4.webp" width="1600" height="878" alt="Статус квалифицированного инвестора и карточка объекта"></a><figcaption>Статус квалифицированного инвестора и карточка объекта</figcaption></figure></div></details></section>
+<section class="chapter" id="part2"><div class="split"><h2><span class="chapter-number" aria-hidden="true">03</span>Компоненты первой версии</h2><div><p>Для анкеты и выбора банка начали с небольшого набора компонентов. После запуска расширили библиотеку для веба и мобильных экранов.</p>
+ <details><summary>Что включить в первый релиз?</summary><p>Полный набор компонентов до запуска · минимальный набор с доработкой после запуска</p></details></div></div>
+ <figure><a class="zoom" href="images/talan-board-3.webp" aria-label="Увеличить · Анкета, выбор даты, выбор банка и соглашения"><img loading="lazy" src="images/talan-board-3.webp" width="1600" height="878" alt="Анкета, выбор даты, выбор банка и соглашения"></a><figcaption>Анкета, выбор даты, выбор банка и соглашения</figcaption></figure></section>
+ <section class="results"><h2>Результаты команды</h2>
+ <div class="grid outcomes"><div class="metric"><strong>1,8% → 4,3%</strong><span>Конверсия в первую инвестицию</span></div><div class="metric"><strong>14 → 5 мин</strong><span>От входа до заявки</span></div>
+<div class="metric"><strong>Web + mobile</strong><span>Общая библиотека компонентов</span></div></div><p class="lesson">Критерии отбора функций для первой версии стоит согласовать до начала разработки. Во время запуска нам приходилось пересматривать их на ходу.</p></section>
+ <section class="next"><a href="index.html#cases">← Все проекты</a>
+    <a class="onward" href="mortgage.html"><div><small>Следующий проект · Talan</small><h2>От выбора квартиры до брони ↗</h2></div><img class="cover" width="1600" height="1000" src="images/editorial-mortgage.webp" srcset="images/editorial-mortgage-sm.webp 800w, images/editorial-mortgage.webp 1600w" sizes="(max-width:1020px) 94vw, 34vw" loading="lazy" alt="От выбора квартиры до брони"></a></section></article></main>
+<footer id="contact"><div><a class="signature" href="index.html" aria-label="Максим Овсяников"><img width="256" height="256" src="images/logo-3d.png" alt="">Максим<br>Овсяников</a><h2>Обсудим работу?</h2><a href="mailto:ovsyanikov_design@mail.ru">ovsyanikov_design@mail.ru</a><nav><a href="https://t.me/maksimdesign">Telegram ↗</a><a href="https://www.linkedin.com/in/maksim-ovsyanikov-11b273111/">LinkedIn ↗</a><a download href="CV.pdf">Скачать CV ↓</a><a href="#main">Наверх ↑</a></nav></div></footer>
+<dialog class="viewer" aria-label="Просмотр изображения"><div class="viewer-actions"><button class="scale">Увеличить</button><button autofocus>Закрыть ×</button></div><div><img alt=""></div></dialog></body></html>

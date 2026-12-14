@@ -1,0 +1,266 @@
+// Each chapter refers to source figures by index in the original project.
+module.exports = {
+  bcs: [
+    [
+      "Платформа для финансовых советников",
+      "A workspace for financial advisors",
+    ],
+    [
+      "В конструкторе для 1 500+ советников можно проверить рекомендации и изменить состав портфеля перед отправкой.",
+      "Helping 1,500+ advisors build proposals faster while keeping investment decisions in their hands.",
+    ],
+    ["46 → 21 мин", "46 → 21 min"],
+    [
+      "Сборка инвестиционного предложения",
+      "Time to prepare an investment proposal",
+    ],
+    [
+      "Советник заполнял десятки полей для каждого клиента. Первая версия автоподбора позволяла только подтвердить предложение. Советники не видели оснований для выбора и не доверяли результату.",
+      "Advisors filled in dozens of fields per client. The first automated version only asked them to confirm a selection. Without seeing the rationale, advisors were reluctant to trust it.",
+    ],
+    [
+      [
+        [9, 8, 7],
+        "От интервью к конструктору",
+        "Tracing the work behind a proposal",
+        "По интервью с советниками я восстановил путь ребалансировки. Чтобы не заполнять десятки полей вручную, в конструктор подставили данные клиента из CRM. Повторяющиеся шаги собрали из компонентов ANT.",
+        "I mapped the rebalancing journey from advisor interviews. The builder now pulls client records from the CRM and uses ANT components for recurring steps.",
+        1,
+      ],
+      [
+        [0, 1],
+        "Почему одного подтверждения мало",
+        "Why confirmation alone fell short",
+        "Во второй версии советник видит источники рекомендации, сравнивает портфели и может изменить состав перед отправкой. Время подготовки сократилось с 46 до 21 минуты.",
+        "The revised flow explains each recommendation. Advisors can compare portfolios and edit holdings before sending. Preparation time fell from 46 to 21 minutes.",
+        0,
+      ],
+      [
+        [2, 3, 4, 5],
+        "Что происходит после отправки",
+        "Following a proposal through to a deal",
+        "Из списка можно перейти к динамике конверсии и разобрать прибыльные и убыточные сделки по отдельности.",
+        "The list links to conversion trends and separate breakdowns of gains and losses.",
+      ],
+      [
+        [6],
+        "Что осталось на компьютере",
+        "Where desktop still matters",
+        "Для телефона адаптировали 80% сценариев. Сложные аудиты оставили на компьютере, чтобы уложиться в сроки.",
+        "We adapted 80% of workflows for mobile. Keeping complex audits on desktop helped us meet the deadline.",
+        2,
+      ],
+    ],
+  ],
+  gazprombank: [
+    ["Корпоративное кредитование", "Corporate lending"],
+    [
+      "Единое рабочее пространство для мониторинга, кредитного анализа и экспертизы сделок.",
+      "One workspace for monitoring, credit analysis and specialist reviews.",
+    ],
+    ["25 → 6 мин", "25 → 6 min"],
+    [
+      "Подготовка выгрузки по мониторингу",
+      "Time to prepare a monitoring export",
+    ],
+    [
+      "Я провёл аудит процессов и интервью с сотрудниками банка. Специалисты вручную готовили выгрузки, а уведомления о важных изменениях могли идти до двух дней.",
+      "I audited workflows and interviewed bank employees. Staff prepared exports manually, and critical updates could take two days to reach them.",
+    ],
+    [
+      [
+        [1, 2, 0],
+        "От списка сделок к сводке",
+        "From the queue to a credit summary",
+        "Убрали часть промежуточных статусов. История стала менее подробной, зато из списка проще перейти к нужному анализу.",
+        "We removed intermediate statuses, trading some history detail for a clearer path to the relevant analysis.",
+        1,
+      ],
+      [
+        [5, 6, 3, 4],
+        "Где нужен эксперт",
+        "Deciding when to involve a specialist",
+        "Структура бизнеса, связи владельцев и лимиты раскрываются отдельно. Типовые проверки автоматизировали, крупные сделки по-прежнему проверяет эксперт.",
+        "Separate views show the business, ownership and credit limits. We automated routine checks and retained expert review for large deals.",
+        2,
+      ],
+      [
+        [7],
+        "Почему уведомления пропускали",
+        "Why people ignored alerts",
+        "Сначала все события попадали в одну ленту. Сотрудники перестали читать её. В «Менеджере событий» они подписываются только на нужные типы изменений.",
+        "Staff started ignoring the single feed of events. Event Manager lets them subscribe to the changes relevant to their work.",
+        0,
+      ],
+    ],
+  ],
+  linea: [
+    ["Проверка чертежей", "Drawing reviews"],
+    [
+      "Как проектировщики «Талана» перешли от почтовых архивов к замечаниям прямо на плане.",
+      "How Talan’s engineers moved from email attachments to comments anchored on a plan.",
+    ],
+    ["2–3 дня → 2 ч", "2–3 days → 2 h"],
+    ["Проверка одного чертежа", "Time to review one drawing"],
+    [
+      "Я наблюдал, как проверяющий размечал чертёж в PowerPoint, писал пояснение в Word и отправлял архив по почте. После каждого исправления приходилось заново сверять файлы.",
+      "I watched reviewers mark drawings in PowerPoint, write notes in Word and email an archive. Every revision meant comparing files again.",
+    ],
+    [
+      [
+        [0, 1, 2, 3],
+        "Из отметки в задачу",
+        "Turning a mark into a task",
+        "Проверяющий выделяет область и назначает исполнителя. Фрагмент прикрепляется автоматически. Для частых замечаний есть шаблоны и голосовой ввод.",
+        "Reviewers select an area and assign the issue. The crop attaches automatically. Templates and voice input speed up recurring notes.",
+        1,
+      ],
+      [
+        [4, 5, 6],
+        "Что изменилось в новой версии",
+        "Spotting changes between versions",
+        "Подсветка изменений и список исправлений позволяют проверять только спорные места. Число итераций на чертёж снизилось с четырёх до двух.",
+        "Highlighted changes and an issue list focus attention on unresolved areas. Review rounds dropped from four to two.",
+        2,
+      ],
+      [
+        [10, 11, 12, 7, 8, 9],
+        "Один чертёж для трёх ролей",
+        "One drawing, three perspectives",
+        "Исполнитель работает со списком задач, заказчик видит сводку. На телефоне можно открыть план и оставить замечание на месте.",
+        "Assignees see their tasks and clients see a summary. On site, reviewers can open a plan and comment from their phone.",
+        0,
+      ],
+    ],
+  ],
+  talan: [
+    ["Talan Invest", "Talan Invest"],
+    [
+      "Как объяснить доходность и сроки выплат тем, кто впервые вкладывает деньги в недвижимость.",
+      "Helping first-time investors understand property investments.",
+    ],
+    ["1,8% → 4,3%", "1.8% → 4.3%"],
+    ["Конверсия в первую инвестицию", "Conversion to a first investment"],
+    [
+      "На старте мы объясняли весь продукт сразу. Конверсия не росла. Сократили знакомство до трёх шагов и перенесли пояснения туда, где инвестор принимает решение.",
+      "Explaining everything upfront failed to improve conversion. We cut onboarding to three steps and moved guidance to the decisions it supports.",
+    ],
+    [
+      [
+        [0],
+        "Меньше объяснений на входе",
+        "A shorter introduction",
+        "Проверяли отдельные сценарии, чтобы быстрее находить непонятные шаги. Сквозной путь потребовал отдельного внимания.",
+        "Testing short flows helped us spot confusing steps quickly but gave us less insight into the complete journey.",
+        2,
+      ],
+      [
+        [1, 3],
+        "Из чего складывается доход",
+        "Making returns understandable",
+        "Рядом с итоговой суммой оставили график выплат. Инвестор может сопоставить ожидаемый доход со сроками.",
+        "We kept a payout chart alongside the total so investors could see when to expect a return.",
+        0,
+      ],
+      [
+        [2],
+        "Компоненты первой версии",
+        "Components for launch",
+        "Для анкеты и выбора банка начали с небольшого набора компонентов. После запуска расширили библиотеку для веба и мобильных экранов.",
+        "We started with a small set of form and bank selection components, then extended the library across web and mobile.",
+        1,
+      ],
+    ],
+  ],
+  mortgage: [
+    ["От выбора квартиры до брони", "From browsing to booking"],
+    [
+      "Покупатель сравнивает квартиры, рассчитывает ипотеку и оставляет заявку в приложении «Талана».",
+      "Talan buyers can compare apartments, estimate mortgage payments and request a reservation in one app.",
+    ],
+    ["+28%", "+28%"],
+    [
+      "Конверсия из карточки в заявку на бронь",
+      "Change in listing-to-reservation conversion",
+    ],
+    [
+      "Чтобы перейти от просмотра к расчёту, покупателю приходилось звонить менеджеру. Я изучил этот путь с отделом продаж и проверил новую навигацию на прототипе.",
+      "Buyers had to call sales to move from browsing to an estimate. I mapped the journey with sales staff and tested new navigation on a prototype.",
+    ],
+    [
+      [
+        [4, 3, 2],
+        "Что нужно знать о квартире",
+        "What buyers need to know",
+        "Сначала видны цена, условия ипотеки и действия. Дополнительные характеристики можно раскрыть по мере необходимости.",
+        "Price, mortgage options and actions come first. Buyers can expand the remaining specifications.",
+        1,
+      ],
+      [
+        [5, 6, 7],
+        "Почему сетку пришлось разделить",
+        "Why we split up the availability grid",
+        "Все подъезды и этажи не помещались на телефоне. Теперь покупатель выбирает их по очереди. При открытии квартиры статус проверяется повторно, цену подтверждает менеджер.",
+        "A full building grid was unreadable on a phone. Buyers now select an entrance and floor in sequence. Opening a listing rechecks availability. Sales confirms the final price.",
+        2,
+      ],
+      [
+        [8, 9, 10, 11, 0, 1],
+        "Если решение требует времени",
+        "When a purchase takes time",
+        "Квартиры можно сохранить в папке, показать на видеоконсультации или посмотреть на экскурсии. В заявку уже попадают объект и данные покупателя.",
+        "Buyers can save listings in folders, request a video consultation or book a tour. The reservation request includes the property and buyer details.",
+        0,
+      ],
+    ],
+  ],
+  mentalhealth: [
+    ["Выбор психолога онлайн", "Finding a psychologist online"],
+    [
+      "Дизайн мобильного сервиса для выбора специалиста, записи и консультаций.",
+      "A mobile design study covering practitioner selection, booking and consultations.",
+    ],
+    ["2–3 клика", "2–3 clicks"],
+    [
+      "От запуска приложения до консультации\n(критерий проекта)",
+      "From opening the app to a consultation\n(project criterion)",
+    ],
+    [
+      "В интервью пользователи говорили, что им не хватает фильтров и информации о специалистах. Нужно было дать достаточно оснований для выбора и сохранить короткий путь к разговору.",
+      "Interviewees wanted better filters and more information about practitioners. The challenge was to support a confident choice while keeping the route to a conversation short.",
+    ],
+    [
+      [
+        [1, 2, 3, 0],
+        "Как люди выбирают специалиста",
+        "How people choose a practitioner",
+        "Я сопоставил интервью с анализом более 70 функций конкурентов. Основные параметры попали в фильтр, подробности об опыте и методах — в профиль.",
+        "I compared interviews with a review of over 70 competitor features. Core criteria went into filters, with experience and methods on the profile.",
+        0,
+      ],
+      [
+        [4, 5, 6, 7, 8, 9],
+        "Путь от первого входа до записи",
+        "From first visit to booking",
+        "Карта пути связывает регистрацию, оплату и отзыв. Для входа достаточно номера телефона.",
+        "The journey map connects registration, payment and feedback. A phone number is enough to sign in.",
+        1,
+      ],
+      [
+        [10, 11, 12, 13, 14, 15, 16],
+        "Что видно до и после оплаты",
+        "Before and after payment",
+        "До записи можно проверить квалификацию специалиста. После оплаты важны понятные состояния ожидания и перехода к чату или звонку.",
+        "People can check qualifications before booking. After payment, waiting states lead into a chat or call.",
+      ],
+      [
+        [17, 18, 19, 20],
+        "Повторная консультация",
+        "Returning for another session",
+        "Профиль хранит историю записей и позволяет перенести встречу. В проекте 57 финальных экранов и состояний. Данных о запуске нет.",
+        "The profile supports rescheduling and keeps past appointments. I designed 57 final screens and states. No launch data is available.",
+        2,
+      ],
+    ],
+  ],
+};
