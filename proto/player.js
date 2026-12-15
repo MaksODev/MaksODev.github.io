@@ -14,7 +14,7 @@ const OK = '<svg viewBox="0 0 16 16"><path d="m3.500 8.500 3 3 6-7"/></svg>';
 let P, mode, M, cur = null, hist = [], seen = new Set(), timer = 0, layer = null, ST = {}, WG = [];
 const dev = $('#dev'), view = $('#view'), over = $('#over'), stage = $('#stage');
 
-const s = document.createElement('script'); s.src = `data/${CASE}.js?v=${Date.now().toString(36).slice(0, 5)}`;
+const s = document.createElement('script'); s.src = `data/${CASE}.js?v=20261215-2`;
 s.onload = init; s.onerror = () => { $('#iTitle').textContent = 'Прототип не найден'; toast('Не удалось загрузить прототип'); };
 document.head.appendChild(s);
 

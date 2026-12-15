@@ -644,8 +644,8 @@ body:has(dialog[open]) {
   padding:clamp(34px,3.2vw,60px) 0 clamp(44px,4.1vw,76px);
 }
 .hero h1 {
-  font-size:min(9.55vw,161px);
-  line-height:.91;
+  font-size:min(8.15vw,138px);
+  line-height:.86;
   letter-spacing:-.062em;
   font-weight:600;
   margin:24px 0 18px;
@@ -1346,7 +1346,7 @@ header nav a:hover,
 @media(max-width:760px){
   .hero {padding:28px 0 36px}
   .portrait {width:min(34%, calc(18vw + 52px));top:1.75em;transform:translateY(-100%);bottom:auto;max-height:none}
-  .hero h1 {position:relative;font-size:10.8vw;margin:20px 0 12px}
+  .hero h1 {position:relative;font-size:9.6vw;margin:20px 0 12px}
   .hero h1 .role {font-size:clamp(22px,5.9vw,32px);margin-top:22px}
   .hero p {max-width:42ch;font-size:16px}
   .hero .actions {margin-top:22px}
@@ -1495,4 +1495,117 @@ footer .signature {
   #gazprombank .views:not([hidden]) { margin-bottom: 10px; }
   #gazprombank .summary p, #gazprombank .summary .metric { margin-bottom: 10px; }
   #gazprombank .project-actions { margin-top: 10px; }
+}
+
+/* Portrait is framed as part of the introductory layout. */
+.portrait {
+  width: 35%;
+  aspect-ratio: 1.03;
+  right: 2%;
+  bottom: 8%;
+  max-height: 84%;
+  background: #e5e8ed;
+  border-radius: clamp(20px, 2vw, 32px);
+}
+.portrait img {
+  width: 142%;
+  left: -7%;
+  top: 3%;
+}
+@media (max-width: 760px) {
+  .portrait {
+    width: min(32%, 150px);
+    right: 0;
+    top: 1.68em;
+    bottom: auto;
+    max-height: none;
+    border-radius: 14px;
+  }
+}
+
+/* BCS case summary */
+#bcs .summary h2 {
+  font-size: clamp(30px, 2.55vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  max-width: 15ch;
+  margin: 14px 0 18px;
+}
+#bcs .summary .screen-copy {
+  color: #d3d9ee;
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.48;
+  max-width: 35ch;
+  margin-bottom: 26px;
+}
+#bcs .summary .metric { gap: 5px; margin-bottom: 22px; }
+#bcs .summary .metric strong { font-size: clamp(27px, 2.2vw, 38px); }
+#bcs .summary .metric span { max-width: 26ch; line-height: 1.35; }
+#bcs .summary small { line-height: 1.45; }
+@media (max-width: 900px) {
+  #cases #bcs .summary h2 { font-size: clamp(29px, 7vw, 40px); max-width: 18ch; margin-bottom: 22px; }
+  #cases #bcs .summary .screen-copy { max-width: 48ch; font-size: 16px; }
+}
+
+/* Centered introduction */
+.hero {
+  text-align: center;
+  padding-block: clamp(48px, 6vw, 100px) clamp(56px, 7vw, 110px);
+}
+.hero h1 { margin-inline: auto; }
+.hero p { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
+.hero .actions { justify-content: center; }
+@media (max-width: 760px) {
+  .hero { padding-block: 36px 48px; }
+  .hero p { max-width: 36ch; }
+}
+.hero h1 { font-size: clamp(44px, 5.6vw, 94px); }
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(34px, 8.2vw, 56px); }
+}
+
+/* Footer signature shares the navigation row. */
+footer > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+footer > div > h2,
+footer > div > a:not(.signature) { grid-column: 1 / -1; }
+footer nav { grid-column: 1; grid-row: 3; }
+footer .signature {
+  position: static;
+  grid-column: 2;
+  grid-row: 3;
+  align-self: center;
+  margin: 32px 0 0;
+  gap: 8px;
+  font-size: 16px;
+}
+.signature img { width: 38px; }
+@media (max-width: 760px) {
+  footer > div { grid-template-columns: 1fr; }
+  footer nav { grid-column: 1; grid-row: 3; }
+  footer .signature { grid-column: 1; grid-row: 4; margin: 24px 0 0; font-size: 16px; }
+}
+.hero h1,
+.hero h1 .role {
+  font-size: clamp(29px, 4.7vw, 72px);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+}
+.hero h1 { white-space: nowrap; }
+.hero h1 .role { margin-top: .12em; }
+@media (max-width: 760px) {
+  .hero h1,
+  .hero h1 .role { font-size: clamp(24px, 7vw, 48px); }
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 {
+    background: linear-gradient(115deg, #64666a 0%, #303136 42%, #111216 78%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
 }

@@ -25,7 +25,7 @@ for (const en of [0, 1]) {
     link = (id) => id + suffix + ".html",
     home = link("index"),
     name = t("Максим Овсяников", "Maksim Ovsyanikov"),
-    cv = `<a download href="CV${suffix}.pdf">${t("Скачать CV", "Download CV")} ↓</a>`;
+    cv = `<a download href="CV${suffix}.pdf">${t("Скачать CV", "Download CV")}</a>`;
   const tg = "https://t.me/maksimdesign",
     li = "https://www.linkedin.com/in/maksim-ovsyanikov-11b273111/",
     mail = "ovsyanikov_design@mail.ru";
@@ -54,14 +54,14 @@ for (const en of [0, 1]) {
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="ru" href="${root}${main ? "" : id + ".html"}"><link rel="alternate" hreflang="en" href="${root}${id}-en.html">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${photo}"><meta property="og:url" content="${url}"><meta property="og:type" content="${main ? "profile" : "article"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=2"><link rel="alternate icon" href="/favicon.ico?v=2"><link rel="preload" href="images/latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="editorial.css">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
+<link rel="stylesheet" href="editorial.css?v=20261215-2">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...(main ? { "@type": "Person", name, jobTitle: "Lead Product Designer", sameAs: [li, tg], image: root + "photo-hero.webp" } : { "@type": "CreativeWork", name: title, author: { "@type": "Person", name }, image: photo }), url, description: desc })}</script>
 <script defer src="editorial.js"></script></head><body>
 <a class="skip" href="#main">${t("К содержанию", "Skip to content")}</a>
 <header><a class="brand" href="${home}" aria-label="${name}"><img src="images/logo-3d.png" width="44" height="44" alt=""></a><nav id="menu">${nav}</nav>
-<a class="language" href="${id}${t("-en", "")}.html" hreflang="${t("en", "ru")}">${t("EN", "RU")}</a><a class="contact" href="#contact">${t("Связаться", "Contact")} ↗</a><button aria-controls="menu" aria-expanded="false" id="toggle">${t("Меню", "Menu")}</button></header>
+<a class="language" href="${id}${t("-en", "")}.html" hreflang="${t("en", "ru")}">${t("EN", "RU")}</a><a class="contact" href="#contact">${t("Связаться", "Contact")}</a><button aria-controls="menu" aria-expanded="false" id="toggle">${t("Меню", "Menu")}</button></header>
 <main id="main">${body}</main>
-<footer id="contact"><div><a class="signature" href="${home}" aria-label="${name}"><img width="256" height="256" src="images/logo-3d.png" alt="">${name.replace(" ", "<br>")}</a><h2>${t("Обсудим работу?", "Let’s talk.")}</h2><a href="mailto:${mail}">${mail}</a><nav><a href="${tg}">Telegram ↗</a><a href="${li}">LinkedIn ↗</a>${cv}<a href="#main">${t("Наверх", "Back to top")} ↑</a></nav></div></footer>
+<footer id="contact"><div><a class="signature" href="${home}" aria-label="${name}"><img width="256" height="256" src="images/logo-3d.png" alt="">${name.replace(" ", "<br>")}</a><h2>${t("Обсудим работу?", "Let’s talk.")}</h2><a href="mailto:${mail}">${mail}</a><nav><a href="${tg}">Telegram</a><a href="${li}">LinkedIn</a>${cv}<a href="#main">${t("Наверх", "Back to top")}</a></nav></div></footer>
 <dialog class="viewer" aria-label="${t("Просмотр изображения", "Image viewer")}"><div class="viewer-actions"><button class="scale">${t("Увеличить", "Zoom in")}</button><button autofocus>${t("Закрыть", "Close")} ×</button></div><div><img alt=""></div></dialog></body></html>`.replace(
         /[ \t]+$/gm,
         "",
@@ -81,7 +81,7 @@ for (const en of [0, 1]) {
     `<div class="metric"><strong>${L(work(p)[2])}</strong><span>${L(work(p)[3])}</span></div>`;
   function nextProject(p) {
     return `<section class="next"><a href="${home}#cases">← ${t("Все проекты", "All projects")}</a>
-    <a class="onward" href="${link(p.id)}"><div><small>${t("Следующий проект", "Next project")} · ${company(p)}</small><h2>${L(work(p)[0])} ↗</h2></div>${cover(p)}</a></section>`;
+    <a class="onward" href="${link(p.id)}"><div><small>${t("Следующий проект", "Next project")} · ${company(p)}</small><h2>${L(work(p)[0])}</h2></div>${cover(p)}</a></section>`;
   }
   function feature(p) {
     const screens = {
@@ -127,8 +127,8 @@ for (const en of [0, 1]) {
     <div class="summary"><small>${company(p)} · ${L(p.card.years)}</small>
     <h2>${L(work(p)[0])}</h2>${screens ? `<p class="screen-copy" aria-live="polite" aria-atomic="true">${join(captions,(text,j)=>`<span aria-hidden="${j!==0}">${text}</span>`)}</p>` : `<p>${L(work(p)[1])}</p>`}
     ${metric(p)}<small>${info(p, 0)} · ${L(p.card.status)}</small>
-    <div class="project-actions"><a class="button case-link" href="${link(p.id)}">${t("Открыть кейс", "View case")} ↗</a>
-    <a class="button prototype" href="${p.case.demo}">${t("Прототип", "Prototype")} ↗</a></div></div>
+    <div class="project-actions"><a class="button case-link" href="${link(p.id)}">${t("Открыть кейс", "View case")}</a>
+    <a class="button prototype" href="${p.case.demo}">${t("Прототип", "Prototype")}</a></div></div>
     <div class="stage ${screens ? "device" : ""}" style="--ratio:${width}/${height}"><img class="cover" width="${width}" height="${height}" src="${path}" alt="${screens ? L(screens[0].slice(1)) : L(work(p)[0])}" ${p.id === "bcs" ? 'fetchpriority="high"' : 'loading="lazy"'}></div></div>
     ${screens ? `<div class="views" hidden role="group" aria-label="${company(p)}">${join(screens, ([key, r, e], j) => `<button data-screen="images/${key}.webp" aria-pressed="${j === 0}">${t(r, e)}</button>`)}</div>` : ""}</article>`;
   }
@@ -151,7 +151,7 @@ for (const en of [0, 1]) {
         .replaceAll("Следующий шаг", "Next step")
         .replaceAll("Шаг ", "Step ")
         .replaceAll("Анимированное демо приложения", "Animated app demo");
-    return `<article>${html}<h3>${i ? "PDFShrink" : t("Дневник силача", "The Strongman’s Diary")}</h3><p>${i ? t("Сжатие PDF и изображений на Mac. Размер виден до запуска, документы остаются на устройстве.", "Compress PDFs and images locally on a Mac. Preview the file size before processing.") : t("Дневник подбирает программу тренировок и пересчитывает нагрузку по выполненным подходам. Данные хранятся на телефоне.", "A training diary that adjusts the program to completed sets and keeps workout data on the phone.")}</p>${i ? `<a download href="downloads/PDFShrink-macOS.zip">${t("Скачать для Mac", "Download for Mac")} ↓</a> · Apple Silicon · ZIP` : `<a href="${root}The-Strongman-s-Diary/">${t("Открыть приложение", "Open app")} ↗</a>`}</article>`;
+    return `<article>${html}<h3>${i ? "PDFShrink" : t("Дневник силача", "The Strongman’s Diary")}</h3><p>${i ? t("Сжатие PDF и изображений на Mac. Размер виден до запуска, документы остаются на устройстве.", "Compress PDFs and images locally on a Mac. Preview the file size before processing.") : t("Дневник подбирает программу тренировок и пересчитывает нагрузку по выполненным подходам. Данные хранятся на телефоне.", "A training diary that adjusts the program to completed sets and keeps workout data on the phone.")}</p>${i ? `<a download href="downloads/PDFShrink-macOS.zip">${t("Скачать для Mac", "Download for Mac")}</a> · Apple Silicon · ZIP` : `<a href="${root}The-Strongman-s-Diary/">${t("Открыть приложение", "Open app")}</a>`}</article>`;
   }
   const intro = t(
     "Проектирую финтех-сервисы и рабочие инструменты для сложных задач. В BCS Fintech руковожу командой дизайна.",
@@ -163,10 +163,9 @@ for (const en of [0, 1]) {
     intro,
     `
 <section class="hero">
-<div class="available">${t("Открыт к предложениям", "Open to opportunities")}</div>
-<h1><span class="portrait"><img width="940" height="885" fetchpriority="high" src="photo-hero.webp" alt=""></span>${name.replace(" ", "<br>")}<span class="role">Lead Product Designer</span></h1>
+<h1>${name}<span class="role">Lead Product Designer</span></h1>
 <p>${t("Проектирую Fintech и B2B-продукты, в которых сложные данные и процессы становятся понятными для людей.", "I design fintech and B2B products that make complex data and processes easier for people to understand.")}</p>
-<div class="actions"><a class="button" href="#cases">${t("Смотреть проекты", "View work")} ↓</a>${cv}</div></section>
+<div class="actions"><a class="button" href="#cases">${t("Смотреть проекты", "View work")}</a>${cv}</div></section>
 <section id="cases" class="showcase" aria-label="${t("Избранные проекты", "Selected work")}">
 ${join(P.slice(0, 3), feature)}</section>
 <section class="showcase more"><h2>${t("Другие проекты", "More work")}</h2>${join(P.slice(3), feature)}</section>
@@ -204,7 +203,7 @@ ${join(P.slice(0, 3), feature)}</section>
 <section id="labs"><h2>${t("Концепты и 3D", "Concepts & 3D")}</h2><div class="grid">${join(
       w.EXPS,
       (e, i) => `
-<button class="concept" aria-haspopup="dialog" aria-controls="concept-${i}"><img loading="lazy" src="images/exp-${i === 2 ? 4 : i + 1}.webp" alt="">${t(e.tRu, e.tEn)} ↗</button>
+<button class="concept" aria-haspopup="dialog" aria-controls="concept-${i}"><img loading="lazy" src="images/exp-${i === 2 ? 4 : i + 1}.webp" alt="">${t(e.tRu, e.tEn)}</button>
 <dialog class="concept-modal" id="concept-${i}" aria-labelledby="title-${i}">
 <div class="modal-bar"><h3 id="title-${i}">${t(e.tRu, e.tEn)}</h3><button autofocus aria-label="${t("Закрыть", "Close")}">×</button></div>
 <div class="modal-body"><p>${t(e.dRu, e.dEn)}</p>${join(e.shots, ([src, r, u]) => figure([src, [r, u]]))}</div></dialog>`,
@@ -402,9 +401,9 @@ ${join(P.slice(0, 3), feature)}</section>
  <h1>${L(title)}</h1><div class="split"><p>${L(desc)}</p>${metric(p)}</div>
  ${cover(p, true)}
  <dl>${join(c.meta, ([k, m], j) => `<div><dt>${i === 3 && j === 2 ? t("Масштаб", "Scope") : L(k)}</dt><dd>${L(m)}</dd></div>`)}</dl>
- <div class="actions"><a class="button" href="${c.demo}">${t("Открыть прототип", "Open prototype")} ↗</a><button class="print">${t("Печать / PDF", "Print / PDF")}</button></div></section>
+ <div class="actions"><a class="button" href="${c.demo}">${t("Открыть прототип", "Open prototype")}</a><button class="print">${t("Печать / PDF", "Print / PDF")}</button></div></section>
  <section class="brief split"><div><h2>${t("Задача", "Challenge")}</h2><p>${L(problem)}</p></div><div><h2>${t("Мой вклад", "My role")}</h2><ul>${join(mine, (x) => `<li>${L(x)}</li>`)}</ul></div></section>
- <nav class="contents">${join(chapters, ([_, r, u], j) => `<a href="#part${j}">0${j + 1} · ${t(r, u)} ↓</a>`)}${leadership?`<a href="#team">${t("Команда и процессы","Team and process")} ↓</a>`:""}</nav>
+ <nav class="contents">${join(chapters, ([_, r, u], j) => `<a href="#part${j}">0${j + 1} · ${t(r, u)}</a>`)}${leadership?`<a href="#team">${t("Команда и процессы","Team and process")}</a>`:""}</nav>
  ${join(chapters, chapter)}${leadership}
  <section class="results"><h2>${i === 5 ? t("Объём проекта", "Design scope") : t("Результаты команды", "Team outcomes")}</h2>
  <div class="grid outcomes">${i === 5 ? "" : metric(p)}${join(impact, ([a, b]) => `<div class="metric"><strong>${L(a)}</strong><span>${L(b)}</span></div>`)}</div><p class="lesson">${L(lessons[i])}</p></section>
