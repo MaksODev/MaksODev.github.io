@@ -165,7 +165,7 @@ for (const en of [0, 1]) {
 <section class="hero">
 <div class="available">${t("Открыт к предложениям", "Open to opportunities")}</div>
 <h1><span class="portrait"><img width="940" height="885" fetchpriority="high" src="photo-hero.webp" alt=""></span>${name.replace(" ", "<br>")}<span class="role">Lead Product Designer</span></h1>
-<p>${t("6+ лет в продуктовом дизайне. В BCS Fintech нанял двух дизайнеров и возглавил первую дизайн-команду продукта.", "6+ years in product design. I built the first design team at BCS Fintech and now lead two designers.")}</p>
+<p>${t("Проектирую Fintech и B2B-продукты, в которых сложные данные и процессы становятся понятными для людей.", "I design fintech and B2B products that make complex data and processes easier for people to understand.")}</p>
 <div class="actions"><a class="button" href="#cases">${t("Смотреть проекты", "View work")} ↓</a>${cv}</div></section>
 <section id="cases" class="showcase" aria-label="${t("Избранные проекты", "Selected work")}">
 ${join(P.slice(0, 3), feature)}</section>
