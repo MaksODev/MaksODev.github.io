@@ -1609,3 +1609,29 @@ footer .signature {
     color: transparent;
   }
 }
+
+/* Shared text columns throughout case studies. */
+@media (min-width: 901px) {
+  .story .brief,
+  .story .chapter > .split,
+  .story .leadership {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 6%;
+  }
+  .story .brief ul {
+    padding-left: 0;
+    list-style-position: outside;
+  }
+}
+.story .brief p,
+.story .brief li,
+.story .chapter .split p,
+.story .leadership p {
+  max-width: 60ch;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .story .brief { row-gap: 32px; }
+  .story .brief ul { padding-left: 1.2em; }
+  .story .chapter > .split { row-gap: 16px; }
+}

@@ -54,7 +54,7 @@ for (const en of [0, 1]) {
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="ru" href="${root}${main ? "" : id + ".html"}"><link rel="alternate" hreflang="en" href="${root}${id}-en.html">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${photo}"><meta property="og:url" content="${url}"><meta property="og:type" content="${main ? "profile" : "article"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=2"><link rel="alternate icon" href="/favicon.ico?v=2"><link rel="preload" href="images/latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="editorial.css?v=20261215-2">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
+<link rel="stylesheet" href="editorial.css?v=20261215-3">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...(main ? { "@type": "Person", name, jobTitle: "Lead Product Designer", sameAs: [li, tg], image: root + "photo-hero.webp" } : { "@type": "CreativeWork", name: title, author: { "@type": "Person", name }, image: photo }), url, description: desc })}</script>
 <script defer src="editorial.js"></script></head><body>
 <a class="skip" href="#main">${t("К содержанию", "Skip to content")}</a>
