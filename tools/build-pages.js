@@ -54,15 +54,18 @@ for (const en of [0, 1]) {
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="ru" href="${root}${main ? "" : id + ".html"}"><link rel="alternate" hreflang="en" href="${root}${id}-en.html">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${photo}"><meta property="og:url" content="${url}"><meta property="og:type" content="${main ? "profile" : "article"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=2"><link rel="alternate icon" href="/favicon.ico?v=2"><link rel="preload" href="images/latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="editorial.css?v=20261215-3">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
+<link rel="stylesheet" href="editorial.css?v=20261217-1">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...(main ? { "@type": "Person", name, jobTitle: "Lead Product Designer", sameAs: [li, tg], image: root + "photo-hero.webp" } : { "@type": "CreativeWork", name: title, author: { "@type": "Person", name }, image: photo }), url, description: desc })}</script>
 <script defer src="editorial.js"></script></head><body>
 <a class="skip" href="#main">${t("К содержанию", "Skip to content")}</a>
 <header><a class="brand" href="${home}" aria-label="${name}"><img src="images/logo-3d.png" width="44" height="44" alt=""></a><nav id="menu">${nav}</nav>
 <a class="language" href="${id}${t("-en", "")}.html" hreflang="${t("en", "ru")}">${t("EN", "RU")}</a><a class="contact" href="#contact">${t("Связаться", "Contact")}</a><button aria-controls="menu" aria-expanded="false" id="toggle">${t("Меню", "Menu")}</button></header>
 <main id="main">${body}</main>
-<footer id="contact"><div><a class="signature" href="${home}" aria-label="${name}"><img width="256" height="256" src="images/logo-3d.png" alt="">${name.replace(" ", "<br>")}</a><h2>${t("Обсудим работу?", "Let’s talk.")}</h2><a href="mailto:${mail}">${mail}</a><nav><a href="${tg}">Telegram</a><a href="${li}">LinkedIn</a>${cv}<a href="#main">${t("Наверх", "Back to top")}</a></nav></div></footer>
+<footer id="contact"><div><a class="signature" href="${home}" aria-label="${name}"><img width="256" height="256" src="images/logo-3d.png" alt="">${name.replace(" ", "<br>")}</a><nav aria-label="${t("Контакты", "Contact links")}"><a href="mailto:${mail}">${mail}</a><a href="${tg}">Telegram</a><a href="${li}">LinkedIn</a>${cv}<a href="#main">${t("Наверх", "Back to top")}</a></nav></div></footer>
 <dialog class="viewer" aria-label="${t("Просмотр изображения", "Image viewer")}"><div class="viewer-actions"><button class="scale">${t("Увеличить", "Zoom in")}</button><button autofocus>${t("Закрыть", "Close")} ×</button></div><div><img alt=""></div></dialog></body></html>`.replace(
+        /(images\/(?:gpb-(?:summary|general|structure|ownership|limit|list|eventmgr)|editorial-(?:gazprombank|bcs)(?:-wide)?(?:-sm)?)\.(?:webp|jpg))(?![?])/g,
+        "$1?v=20261217",
+      ).replace(
         /[ \t]+$/gm,
         "",
       ),
@@ -103,7 +106,7 @@ for (const en of [0, 1]) {
     }[p.id];
     const captions = {
       bcs: [
-        t("В конструкторе для 1 500+ советников можно проверить рекомендации и изменить состав портфеля до отправки.", "Over 1,500 advisors can review recommendations and adjust a portfolio before sending a proposal."),
+        t("Конструктор предложения для фин. советников, показывает рекомендации и гибко настраивает финансовые инструменты под цели клиента", "A proposal builder for financial advisors that shows recommendations and flexibly adjusts financial instruments to the client’s goals."),
         t("Советник видит оба портфеля рядом и может объяснить клиенту, что изменит каждая сделка.", "Advisors compare both portfolios side by side to explain what each trade changes for the client."),
         t("ИИ готовит черновик письма с учётом того, как советник обращается к клиенту и что они уже обсудили.", "The assistant drafts an email based on tone and whether the client has already seen the proposal."),
       ],
@@ -125,10 +128,10 @@ for (const en of [0, 1]) {
     return `<article class="feature" id="${p.id}">
     <div class="feature-link">
     <div class="summary"><small>${company(p)} · ${L(p.card.years)}</small>
-    <h2>${L(work(p)[0])}</h2>${screens ? `<p class="screen-copy" aria-live="polite" aria-atomic="true">${join(captions,(text,j)=>`<span aria-hidden="${j!==0}">${text}</span>`)}</p>` : `<p>${L(work(p)[1])}</p>`}
-    ${metric(p)}<small>${info(p, 0)} · ${L(p.card.status)}</small>
+    <h2>${p.id === "bcs" ? t("Платформа для фин. советников", "Financial advisor platform") : L(work(p)[0])}</h2>${screens ? `<p class="screen-copy" aria-live="polite" aria-atomic="true">${join(captions,(text,j)=>`<span aria-hidden="${j!==0}">${text}</span>`)}</p>` : `<p>${L(work(p)[1])}</p>`}
+    ${metric(p)}
     <div class="project-actions"><a class="button case-link" href="${link(p.id)}">${t("Открыть кейс", "View case")}</a>
-    <a class="button prototype" href="${p.case.demo}">${t("Прототип", "Prototype")}</a></div></div>
+    <a class="button prototype" href="${p.case.demo}">${t("Демо", "Demo")}</a></div></div>
     <div class="stage ${screens ? "device" : ""}" style="--ratio:${width}/${height}"><img class="cover" width="${width}" height="${height}" src="${path}" alt="${screens ? L(screens[0].slice(1)) : L(work(p)[0])}" ${p.id === "bcs" ? 'fetchpriority="high"' : 'loading="lazy"'}></div></div>
     ${screens ? `<div class="views" hidden role="group" aria-label="${company(p)}">${join(screens, ([key, r, e], j) => `<button data-screen="images/${key}.webp" aria-pressed="${j === 0}">${t(r, e)}</button>`)}</div>` : ""}</article>`;
   }
@@ -151,7 +154,7 @@ for (const en of [0, 1]) {
         .replaceAll("Следующий шаг", "Next step")
         .replaceAll("Шаг ", "Step ")
         .replaceAll("Анимированное демо приложения", "Animated app demo");
-    return `<article>${html}<h3>${i ? "PDFShrink" : t("Дневник силача", "The Strongman’s Diary")}</h3><p>${i ? t("Сжатие PDF и изображений на Mac. Размер виден до запуска, документы остаются на устройстве.", "Compress PDFs and images locally on a Mac. Preview the file size before processing.") : t("Дневник подбирает программу тренировок и пересчитывает нагрузку по выполненным подходам. Данные хранятся на телефоне.", "A training diary that adjusts the program to completed sets and keeps workout data on the phone.")}</p>${i ? `<a download href="downloads/PDFShrink-macOS.zip">${t("Скачать для Mac", "Download for Mac")}</a> · Apple Silicon · ZIP` : `<a href="${root}The-Strongman-s-Diary/">${t("Открыть приложение", "Open app")}</a>`}</article>`;
+    return `<article>${html}<h3>${i ? "PDFShrink" : t("Дневник силача", "The Strongman’s Diary")}</h3><p>${i ? t("Сжатие PDF и изображений на Mac. Размер виден до запуска, документы остаются на устройстве.", "Compress PDFs and images locally on a Mac. Preview the file size before processing.") : t("Дневник подбирает программу тренировок и пересчитывает нагрузку по выполненным подходам. Данные хранятся на телефоне.", "A training diary that adjusts the program to completed sets and keeps workout data on the phone.")}</p>${i ? `<a download href="downloads/PDFShrink-macOS.zip">${t("Скачать для Mac", "Download for Mac")}</a><span class="download-meta"> · Apple Silicon · ZIP</span>` : `<a href="${root}The-Strongman-s-Diary/">${t("Открыть приложение", "Open app")}</a>`}</article>`;
   }
   const intro = t(
     "Проектирую финтех-сервисы и рабочие инструменты для сложных задач. В BCS Fintech руковожу командой дизайна.",
@@ -163,6 +166,7 @@ for (const en of [0, 1]) {
     intro,
     `
 <section class="hero">
+<span class="hero-avatar" aria-hidden="true"><img src="photo-hero.webp" alt="" width="940" height="885"></span>
 <h1>${name}<span class="role">Lead Product Designer</span></h1>
 <p>${t("Проектирую Fintech и B2B-продукты, в которых сложные данные и процессы становятся понятными для людей.", "I design fintech and B2B products that make complex data and processes easier for people to understand.")}</p>
 <div class="actions"><a class="button" href="#cases">${t("Смотреть проекты", "View work")}</a>${cv}</div></section>
@@ -197,7 +201,7 @@ ${join(P.slice(0, 3), feature)}</section>
         ],
       ],
       ([date, co, d], i) =>
-        `<article><span class="years">${date}</span><div><h3>${co}</h3><small>${info(P[i === 2 ? 3 : i], 0)}</small></div><p>${d}</p></article>`,
+        `<article><span class="years">${date}</span><div class="experience-company"><img class="experience-logo" src="images/experience-${["bcs","gazprombank","talan"][i]}.png" width="40" height="40" alt=""><div><h3>${co}</h3><small>${info(P[i === 2 ? 3 : i], 0)}</small></div></div><p>${d}</p></article>`,
     )}</div></section>
 <section id="vibe"><h2>${t("AI и прототипирование", "AI & prototyping")}</h2><p>${t("Два собственных продукта. Я придумал сценарии и собрал работающие приложения с помощью ИИ.", "Two personal projects. I designed the workflows and built working apps with AI assistance.")}</p><div class="pair">${demo(0)}${demo(1)}</div></section>
 <section id="labs"><h2>${t("Концепты и 3D", "Concepts & 3D")}</h2><div class="grid">${join(
@@ -389,7 +393,7 @@ ${join(P.slice(0, 3), feature)}</section>
       const choice = v.decisions[d],
         art = indices.map((k) => figs[k]);
       return `<section class="chapter" id="part${j}"><div class="split"><h2><span class="chapter-number" aria-hidden="true">0${j + 1}</span>${t(r, u)}</h2><div><p>${t(ru, eng)}</p>
- ${choice ? `<details><summary>${L(questions[p.id]?.[j] || choice.q)}</summary><p>${L(choice.opts).replace("минимальный набор и дожим после", "минимальный набор с доработкой после запуска").replace("узкие флоу", "отдельные сценарии")}</p></details>` : ""}</div></div>
+ </div></div>
  ${scene(art,j)}</section>`;
     }
     page(
@@ -397,13 +401,12 @@ ${join(P.slice(0, 3), feature)}</section>
       L(title) + " — " + company(p) + " · " + name,
       L(desc),
       `<article class="story story-${p.id}">
- <section class="opening"><a href="${home}#cases">← ${t("Все проекты", "All projects")}</a><div class="by">${company(p)} · ${L(p.card.status)}${c.note ? " · " : ""}${c.note ? L(c.note) : ""}</div>
+ <section class="opening"><div class="by">${company(p)} · ${L(p.card.status)}${c.note ? " · " : ""}${c.note ? L(c.note) : ""}</div>
  <h1>${L(title)}</h1><div class="split"><p>${L(desc)}</p>${metric(p)}</div>
- ${cover(p, true)}
- <dl>${join(c.meta, ([k, m], j) => `<div><dt>${i === 3 && j === 2 ? t("Масштаб", "Scope") : L(k)}</dt><dd>${L(m)}</dd></div>`)}</dl>
- <div class="actions"><a class="button" href="${c.demo}">${t("Открыть прототип", "Open prototype")}</a><button class="print">${t("Печать / PDF", "Print / PDF")}</button></div></section>
+ <div class="opening-cover">${cover(p, true)}
+ <div class="actions"><a class="button" href="${c.demo}">${t("Открыть прототип", "Open prototype")}</a><button class="print">${t("Печать / PDF", "Print / PDF")}</button></div></div>
+ <dl>${join(c.meta, ([k, m], j) => `<div><dt>${i === 3 && j === 2 ? t("Масштаб", "Scope") : L(k)}</dt><dd>${L(m)}</dd></div>`)}</dl></section>
  <section class="brief split"><div><h2>${t("Задача", "Challenge")}</h2><p>${L(problem)}</p></div><div><h2>${t("Мой вклад", "My role")}</h2><ul>${join(mine, (x) => `<li>${L(x)}</li>`)}</ul></div></section>
- <nav class="contents">${join(chapters, ([_, r, u], j) => `<a href="#part${j}">0${j + 1} · ${t(r, u)}</a>`)}${leadership?`<a href="#team">${t("Команда и процессы","Team and process")}</a>`:""}</nav>
  ${join(chapters, chapter)}${leadership}
  <section class="results"><h2>${i === 5 ? t("Объём проекта", "Design scope") : t("Результаты команды", "Team outcomes")}</h2>
  <div class="grid outcomes">${i === 5 ? "" : metric(p)}${join(impact, ([a, b]) => `<div class="metric"><strong>${L(a)}</strong><span>${L(b)}</span></div>`)}</div><p class="lesson">${L(lessons[i])}</p></section>

@@ -6,8 +6,8 @@ module.exports = {
       "A workspace for financial advisors",
     ],
     [
-      "В конструкторе для 1 500+ советников можно проверить рекомендации и изменить состав портфеля перед отправкой.",
-      "Helping 1,500+ advisors build proposals faster while keeping investment decisions in their hands.",
+      "Конструктор предложения для фин. советников, показывает рекомендации и гибко настраивает финансовые инструменты под цели клиента",
+      "A proposal builder for financial advisors that shows recommendations and flexibly adjusts financial instruments to the client’s goals.",
     ],
     ["46 → 21 мин", "46 → 21 min"],
     [
