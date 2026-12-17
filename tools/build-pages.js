@@ -54,14 +54,14 @@ for (const en of [0, 1]) {
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="ru" href="${root}${main ? "" : id + ".html"}"><link rel="alternate" hreflang="en" href="${root}${id}-en.html">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${photo}"><meta property="og:url" content="${url}"><meta property="og:type" content="${main ? "profile" : "article"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=2"><link rel="alternate icon" href="/favicon.ico?v=2"><link rel="preload" href="images/latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="editorial.css?v=20261217-1">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
+<link rel="stylesheet" href="editorial.css?v=20261217-2">${main ? '<link rel="stylesheet" href="demos.css">' : ""}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...(main ? { "@type": "Person", name, jobTitle: "Lead Product Designer", sameAs: [li, tg], image: root + "photo-hero.webp" } : { "@type": "CreativeWork", name: title, author: { "@type": "Person", name }, image: photo }), url, description: desc })}</script>
 <script defer src="editorial.js"></script></head><body>
 <a class="skip" href="#main">${t("К содержанию", "Skip to content")}</a>
 <header><a class="brand" href="${home}" aria-label="${name}"><img src="images/logo-3d.png" width="44" height="44" alt=""></a><nav id="menu">${nav}</nav>
 <a class="language" href="${id}${t("-en", "")}.html" hreflang="${t("en", "ru")}">${t("EN", "RU")}</a><a class="contact" href="#contact">${t("Связаться", "Contact")}</a><button aria-controls="menu" aria-expanded="false" id="toggle">${t("Меню", "Menu")}</button></header>
 <main id="main">${body}</main>
-<footer id="contact"><div><a class="signature" href="${home}" aria-label="${name}"><img width="256" height="256" src="images/logo-3d.png" alt="">${name.replace(" ", "<br>")}</a><nav aria-label="${t("Контакты", "Contact links")}"><a href="mailto:${mail}">${mail}</a><a href="${tg}">Telegram</a><a href="${li}">LinkedIn</a>${cv}<a href="#main">${t("Наверх", "Back to top")}</a></nav></div></footer>
+<footer id="contact"><div><a class="signature" href="${home}" aria-label="${name}"><img width="256" height="256" src="images/logo-3d.png" alt="">${name.replace(" ", "<br>")}</a><nav aria-label="${t("Контакты", "Contact links")}"><a href="mailto:${mail}">${mail}</a><a href="${tg}">Telegram</a><a href="${li}">LinkedIn</a>${cv}<a href="#main" aria-label="${t("Наверх", "Back to top")}">↑</a></nav></div></footer>
 <dialog class="viewer" aria-label="${t("Просмотр изображения", "Image viewer")}"><div class="viewer-actions"><button class="scale">${t("Увеличить", "Zoom in")}</button><button autofocus>${t("Закрыть", "Close")} ×</button></div><div><img alt=""></div></dialog></body></html>`.replace(
         /(images\/(?:gpb-(?:summary|general|structure|ownership|limit|list|eventmgr)|editorial-(?:gazprombank|bcs)(?:-wide)?(?:-sm)?)\.(?:webp|jpg))(?![?])/g,
         "$1?v=20261217-2",
@@ -404,7 +404,7 @@ ${join(P.slice(0, 3), feature)}</section>
  <section class="opening"><div class="by">${company(p)} · ${L(p.card.status)}${c.note ? " · " : ""}${c.note ? L(c.note) : ""}</div>
  <h1>${L(title)}</h1><div class="split"><p>${L(desc)}</p>${metric(p)}</div>
  <div class="opening-cover">${cover(p, true)}
- <div class="actions"><a class="button" href="${c.demo}">${t("Открыть прототип", "Open prototype")}</a><button class="print">${t("Печать / PDF", "Print / PDF")}</button></div></div>
+ <div class="actions"><a class="button" href="${c.demo}">${t("Открыть прототип", "Open prototype")}</a></div></div>
  <dl>${join(c.meta, ([k, m], j) => `<div><dt>${i === 3 && j === 2 ? t("Масштаб", "Scope") : L(k)}</dt><dd>${L(m)}</dd></div>`)}</dl></section>
  <section class="brief split"><div><h2>${t("Задача", "Challenge")}</h2><p>${L(problem)}</p></div><div><h2>${t("Мой вклад", "My role")}</h2><ul>${join(mine, (x) => `<li>${L(x)}</li>`)}</ul></div></section>
  ${join(chapters, chapter)}${leadership}

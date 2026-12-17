@@ -1933,3 +1933,37 @@ footer nav a { padding-block: 10px; }
 @media (min-width: 901px) and (max-width: 1023px) {
   #bcs .feature-link { grid-template-columns: minmax(0, 40fr) minmax(0, 54fr); }
 }
+.opening-cover .actions {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.opening-cover .actions {
+  left: auto;
+  right: clamp(14px, 2.4vw, 36px);
+  bottom: clamp(14px, 2.4vw, 36px);
+  transform: none;
+}
+.story-bcs .opening-cover .button,
+.story-gazprombank .opening-cover .button,
+.story-talan .opening-cover .button {
+  background: #fff;
+  color: #131419;
+}
+.story-bcs .opening-cover .button:hover,
+.story-gazprombank .opening-cover .button:hover,
+.story-talan .opening-cover .button:hover {
+  background: #e6e9ef;
+  color: #131419;
+}
+@media (max-width: 760px) {
+  .opening-cover .actions { right: 10px; bottom: 10px; }
+}
+.opening-cover .actions {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+@media (max-width: 760px) {
+  .opening-cover .actions { right: auto; }
+}
