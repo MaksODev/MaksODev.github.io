@@ -58,14 +58,14 @@ async function build() {
         g.translate(x + w / 2, y + H / 2);
         g.rotate((a * Math.PI) / 180);
         g.beginPath();
-        g.roundRect(-w / 2, -H / 2, w, H, phone ? w * 0.095 : 18);
+        g.roundRect(-w / 2, -H / 2, w, H, phone === "existing" ? w * 0.114 : phone ? w * 0.095 : 18);
         g.shadowColor = "#08132d66";
         g.shadowBlur = 64;
         g.shadowOffsetY = 35;
         g.fillStyle = "#14161b";
         g.fill();
         g.shadowColor = "transparent";
-        if (phone) {
+        if (phone === true) {
           g.strokeStyle = "#15171b";
           g.lineWidth = 18;
           g.stroke();
@@ -95,7 +95,7 @@ async function build() {
           196,
           339,
           0,
-          false,
+          "existing",
           [43, 169, 268, 578],
         );
       }

@@ -64,7 +64,7 @@ for (const en of [0, 1]) {
 <footer id="contact"><div><a class="signature" href="${home}" aria-label="${name}"><img width="256" height="256" src="images/logo-3d.png" alt="">${name.replace(" ", "<br>")}</a><nav aria-label="${t("Контакты", "Contact links")}"><a href="mailto:${mail}">${mail}</a><a href="${tg}">Telegram</a><a href="${li}">LinkedIn</a>${cv}<a href="#main">${t("Наверх", "Back to top")}</a></nav></div></footer>
 <dialog class="viewer" aria-label="${t("Просмотр изображения", "Image viewer")}"><div class="viewer-actions"><button class="scale">${t("Увеличить", "Zoom in")}</button><button autofocus>${t("Закрыть", "Close")} ×</button></div><div><img alt=""></div></dialog></body></html>`.replace(
         /(images\/(?:gpb-(?:summary|general|structure|ownership|limit|list|eventmgr)|editorial-(?:gazprombank|bcs)(?:-wide)?(?:-sm)?)\.(?:webp|jpg))(?![?])/g,
-        "$1?v=20261217",
+        "$1?v=20261217-2",
       ).replace(
         /[ \t]+$/gm,
         "",
