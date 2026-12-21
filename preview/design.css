@@ -424,3 +424,10 @@ body {font-weight:425}
 .list .open-case{padding:16px;gap:22px}
 #cases .list .tile .open-case .art{background:#fff}
 @media(max-width:760px){.list .open-case{padding:12px;gap:12px}}
+
+/* Full-width list cards and right-aligned project dates. */
+#cases .collection.list{align-items:stretch}
+#cases .collection.list article.tile{width:100%;background:#f3f3f5;border:0;border-radius:16px}
+#cases .collection.list article.tile:hover,#cases .collection.list article.tile:focus-within{background:#eaeaf0}
+#cases .collection.list .legend{display:grid;grid-template-columns:minmax(0,1fr) auto;min-width:0;width:100%}
+#cases .collection.list .legend>span{justify-self:end;text-align:right}
