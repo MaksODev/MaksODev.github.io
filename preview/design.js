@@ -9,7 +9,7 @@
      const buttons=group.querySelectorAll('button');
      for(const button of buttons)button.onclick=()=>{
        buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
-       link.href=img.src='bcs-'+button.dataset.id+'.png';
+       link.href=img.src=new URL('bcs-'+button.dataset.id+'.png',document.querySelector('script[src$="design.js"]').src).href;
        img.height=({portfolio:1521,create:1521,list:1746,metrics:1949})[button.dataset.id]||1395;
        img.alt=button.textContent;
        link.setAttribute('aria-label',(root.lang==='ru'?'Увеличить · ':'Enlarge · ')+img.alt);

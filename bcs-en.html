@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A workspace for financial advisors — BCS Fintech · Maksim Ovsyanikov</title><meta name="description" content="A proposal builder for financial advisors that shows recommendations and flexibly adjusts financial instruments to the client’s goals.">
+<title>Portfolio rebalancing · BCS Fintech</title><meta name="description" content="A proposal builder for financial advisors that shows recommendations and flexibly adjusts financial instruments to the client’s goals.">
 <link rel="canonical" href="https://maksodev.github.io/bcs-en.html"><link rel="alternate" hreflang="ru" href="https://maksodev.github.io/bcs.html"><link rel="alternate" hreflang="en" href="https://maksodev.github.io/bcs-en.html">
 <meta property="og:title" content="A workspace for financial advisors — BCS Fintech · Maksim Ovsyanikov"><meta property="og:description" content="A proposal builder for financial advisors that shows recommendations and flexibly adjusts financial instruments to the client’s goals."><meta property="og:image" content="https://maksodev.github.io/images/editorial-bcs-wide.jpg?v=20261217-2"><meta property="og:url" content="https://maksodev.github.io/bcs-en.html"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=2"><link rel="alternate icon" href="/favicon.ico?v=2"><link rel="preload" href="images/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=2"><link rel="alternate icon" href="favicon.ico?v=2">
 <link rel="stylesheet" href="editorial.css?v=20261217-2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"A workspace for financial advisors — BCS Fintech · Maksim Ovsyanikov","author":{"@type":"Person","name":"Maksim Ovsyanikov"},"image":"https://maksodev.github.io/images/editorial-bcs-wide.jpg?v=20261217-2","url":"https://maksodev.github.io/bcs-en.html","description":"A proposal builder for financial advisors that shows recommendations and flexibly adjusts financial instruments to the client’s goals."}</script>
-<script defer src="editorial.js"></script></head><body>
+<script defer src="editorial.js"></script><link rel="stylesheet" href="preview/design.css"><script defer src="preview/design.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index-en.html" aria-label="Maksim Ovsyanikov"><img src="images/logo-3d.png" width="44" height="44" alt=""></a><nav id="menu"><a href="index-en.html#cases">Work</a>
 <a href="index-en.html#exp">Experience</a>
@@ -14,43 +14,106 @@
 <a href="index-en.html#recs">References</a></nav>
 <a class="language" href="bcs.html" hreflang="ru">RU</a><a class="contact" href="#contact">Contact</a><button aria-controls="menu" aria-expanded="false" id="toggle">Menu</button></header>
 <main id="main"><article class="story story-bcs">
- <section class="opening"><div class="by">BCS Fintech · Real project · screens are a redesign · The materials are adapted in line with an NDA.</div>
- <h1>A workspace for financial advisors</h1><div class="split"><p>A proposal builder for financial advisors that shows recommendations and flexibly adjusts financial instruments to the client’s goals.</p><div class="metric"><strong>46 → 21 min</strong><span>Time to prepare an investment proposal</span></div></div>
- <div class="opening-cover"><img class="cover" width="2000" height="1000" src="images/editorial-bcs-wide.webp?v=20261217-2" srcset="images/editorial-bcs-wide-sm.webp?v=20261217-2 1000w, images/editorial-bcs-wide.webp?v=20261217-2 2000w" sizes="96vw" fetchpriority="high" alt="A workspace for financial advisors">
- <div class="actions"><a class="button" href="bcs-demo/index.html">Open prototype</a></div></div>
- <dl><div><dt>Role</dt><dd>Lead Product Designer</dd></div>
+ 
+  <section class="opening">
+    <div class="by">BCS Fintech　/　Financial advisor tools</div>
+    <h1>Portfolio rebalancing</h1>
+    <p class="pitch">Advisors were reluctant to trust automated recommendations. I designed a workflow that lets them check how a portfolio would change and adjust individual trades before sending a proposal.</p>
+    <div class="demo-launch"><a class="button" target="_blank" rel="noopener" href="preview/demo/index.html?en">Try the demo ↗</a><span>From portfolio to proposal · Simulated data · Russian UI</span></div>
+    <div class="opening-cover"><a class="zoom" href="preview/bcs-overview.png" aria-label="Enlarge · Rebalancing overview for ruble holdings"><img width="2160" height="1395" src="preview/bcs-overview.png" fetchpriority="high" alt="Rebalancing overview for ruble holdings"></a></div>
+    <div class="credit">BCS project. I redesigned the interface for this case study and adapted the data under NDA. The mockups use illustrative values.</div>
+    <dl><div><dt>Role</dt><dd>Lead Product Designer</dd></div>
 <div><dt>Period</dt><dd>09.2024 — now</dd></div>
 <div><dt>Team</dt><dd>2 designers under my lead</dd></div>
-<div><dt>Industry</dt><dd>Fintech · B2E · investments</dd></div></dl></section>
- <section class="brief split"><div><h2>Challenge</h2><p>Advisors filled in dozens of fields per client. The first automated version only asked them to confirm a selection. Without seeing the rationale, advisors were reluctant to trust it.</p></div><div><h2>My role</h2><ul><li>I led design for the proposal builder, rebalancing and mobile workflows.</li>
-<li>I defined common patterns for errors and notifications.</li></ul></div></section>
- <section class="chapter" id="part0"><div class="split"><h2><span class="chapter-number" aria-hidden="true">01</span>Tracing the work behind a proposal</h2><div><p>I mapped the rebalancing journey from advisor interviews. The builder now pulls client records from the CRM and uses ANT components for recurring steps.</p>
- </div></div>
- <figure><a class="zoom" href="images/bcs-cjm.webp" aria-label="Enlarge · CJM: rebalancing process research"><img loading="lazy" src="images/bcs-cjm.webp" width="1600" height="926" alt="CJM: rebalancing process research"></a><figcaption>CJM: rebalancing process research</figcaption></figure><details class="gallery"><summary><span>More screens (2)</span><span>Show less</span></summary><div class="pair"><figure><a class="zoom" href="images/bcs-research-2.webp" aria-label="Enlarge · Research: interview analysis by respondent"><img loading="lazy" src="images/bcs-research-2.webp" width="1600" height="1232" alt="Research: interview analysis by respondent"></a><figcaption>Research: interview analysis by respondent</figcaption></figure>
-<figure><a class="zoom" href="images/bcs-research-1.webp" aria-label="Enlarge · Research: problem, goal and hypothesis base"><img loading="lazy" src="images/bcs-research-1.webp" width="1600" height="1461" alt="Research: problem, goal and hypothesis base"></a><figcaption>Research: problem, goal and hypothesis base</figcaption></figure></div></details></section>
-<section class="chapter" id="part1"><div class="split"><h2><span class="chapter-number" aria-hidden="true">02</span>Why confirmation alone fell short</h2><div><p>The revised flow explains each recommendation. Advisors can compare portfolios and edit holdings before sending. Preparation time fell from 46 to 21 minutes.</p>
- </div></div>
- <div class="revision">
+<div><dt>Industry</dt><dd>Fintech · B2E · investments</dd></div></dl>
+  </section>
+  <section class="chapter" id="part0">
+    <div class="split"><h2><span class="chapter-number">01</span>Why suggestions alone fell short</h2><div><p>Preparing a proposal took 46 minutes on average. I interviewed advisors to understand which details they entered repeatedly and how they checked holdings before a client meeting.</p></div></div>
+    <div class="tradeoffs">
+      <div><small>First version</small><h3>Approve the selection</h3><p>The system supplied a ready-made selection. The advisor had to justify each holding to the client without being able to see why it had been chosen.</p></div>
+      <div><small>My redesign</small><h3>Review and adjust</h3><p>The builder pulls client data from the CRM. Advisors can inspect the rationale, compare allocations, change an amount or remove a recommendation.</p></div>
+    </div>
+    <details class="appendix"><summary>Interviews and advisor journey map</summary><figure><a class="zoom" href="images/bcs-cjm.webp" aria-label="Enlarge · CJM: rebalancing process research"><img loading="lazy" src="images/bcs-cjm.webp" width="1600" height="926" alt="CJM: rebalancing process research"></a><figcaption>CJM: rebalancing process research</figcaption></figure><details class="gallery"><summary><span>More screens (2)</span><span>Show less</span></summary><div class="pair"><figure><a class="zoom" href="images/bcs-research-2.webp" aria-label="Enlarge · Research: interview analysis by respondent"><img loading="lazy" src="images/bcs-research-2.webp" width="1600" height="1232" alt="Research: interview analysis by respondent"></a><figcaption>Research: interview analysis by respondent</figcaption></figure>
+<figure><a class="zoom" href="images/bcs-research-1.webp" aria-label="Enlarge · Research: problem, goal and hypothesis base"><img loading="lazy" src="images/bcs-research-1.webp" width="1600" height="1461" alt="Research: problem, goal and hypothesis base"></a><figcaption>Research: problem, goal and hypothesis base</figcaption></figure></div></details></details>
+  </section>
+
+  <section class="chapter" id="portfolio">
+    <div class="split"><h2><span class="chapter-number">02</span>Where the conversation starts</h2><div><p>The advisor sees ₽10.34 million across four currencies. I placed the gap next to the holdings. Strategic investments account for 36% of ruble holdings against a 45% target. The advisor can now discuss where the missing ₽630,000 will come from.</p></div></div>
+    <div class="case-views"><div class="case-tabs" role="group" aria-label="Screens"><button data-id="portfolio" aria-pressed="true">Current portfolio</button><button data-id="create" aria-pressed="false">Top-up</button></div>
+    <a class="zoom" href="preview/bcs-portfolio.png" aria-label="Enlarge · Current portfolio"><img width="2160" height="1521" src="preview/bcs-portfolio.png" loading="lazy" alt="Current portfolio"></a></div>
+    <p class="note-text">The client wants to keep the invested amount unchanged. I added a zero-deposit option. For a top-up, advisors can choose a preset or enter an amount and immediately see the new total.</p>
+    <a class="explore" target="_blank" rel="noopener" href="preview/demo/index.html?en#portfolio">Explore proposal creation ↗</a>
+  </section>
+  <section class="chapter" id="part1">
+    <div class="split"><h2><span class="chapter-number">03</span>What changes for the client</h2><div><p>In this example, ruble holdings stay at ₽7 million. ₽630,000 shifts from tactical to strategic holdings. The client’s cash balance stays the same.</p></div></div>
+    <div class="comparison">
+      <div class="legend-line"><span>Strategic</span><span>Tactical</span><span>Cash</span></div>
+      <div class="allocation"><small>Current</small><div><b style="width:36%">36%</b><b style="width:49%">49%</b><b style="width:15%">15%</b></div></div>
+      <div class="allocation"><small>Proposed</small><div><b style="width:45%">45%</b><b style="width:40%">40%</b><b style="width:15%">15%</b></div></div>
+      <p>Strategic holdings gain 9 percentage points. No additional funds are required.</p>
+    </div>
+    <p class="note-text">Why does the overview show ₽4,168,000 each in purchases and sales? Some trades replace holdings within the same allocation. Tactical sales total ₽2,598,000 and purchases total ₽1,968,000. The difference of ₽630,000 moves into strategic holdings.</p>
+  </section>
+  <section class="chapter" id="health">
+    <div class="split"><h2><span class="chapter-number">04</span>Checking a recommendation</h2><div><p>The score moves from 5.1 to 9.2. I put current and proposed allocations side by side, with a dashed line for the questionnaire target. For example, investments within the strategic allocation move from 17.9% to the 62% target.</p></div></div>
+    <div class="case-views"><div class="case-tabs" role="group" aria-label="Screens"><button data-id="health" aria-pressed="true">Health</button><button data-id="edit" aria-pressed="false">Strategy</button><button data-id="catalog" aria-pressed="false">Catalog</button><button data-id="currency" aria-pressed="false">Currencies</button><button data-id="final" aria-pressed="false">Final portfolio</button></div>
+    <a class="zoom" href="preview/bcs-health.png" aria-label="Enlarge · Health"><img width="2160" height="1395" src="preview/bcs-health.png" loading="lazy" alt="Health"></a></div>
+    <p class="note-text">Advisors can choose alternatives from the catalog, adjust an amount or remove a trade. The final view combines ruble and foreign currency holdings into a total of ₽10.34 million.</p>
+  </section>
+  <section class="chapter" id="review">
+    <div class="split"><h2><span class="chapter-number">05</span>Reviewing a single trade</h2><div><p>The advisor reviews the sale of Russian Gas, one of 16 trades. The same row shows the sale amount of ₽2,569,000 and the remaining holding of ₽448,000.</p></div></div>
+    <a class="zoom" href="preview/bcs-deal.png" aria-label="Enlarge · Trade review and remaining Russian Gas position"><img width="2160" height="1395" src="preview/bcs-deal.png" loading="lazy" alt="Trade review and remaining Russian Gas position"></a>
+    <p class="note-text">Changing an amount keeps a modified trade in the proposal. Removing a recommendation preserves the existing holding. I separated the removal button from the amount field. The balance updates in the same row.</p>
+  </section>
+  <section class="chapter" id="delivery">
+    <div class="split"><h2><span class="chapter-number">06</span>Reviewing the email</h2><div><p>Advisors review the email and PDF, select a template and schedule a call. The writing assistant adapts to the preferred tone and any previous discussion. Advisors can edit the draft before sending.</p></div></div>
+    <a class="zoom" href="preview/bcs-send.png" aria-label="Enlarge · Delivery"><img width="2160" height="1395" src="preview/bcs-send.png" loading="lazy" alt="Delivery"></a>
+  </section>
+  <section class="chapter" id="proposals">
+    <div class="split"><h2><span class="chapter-number">07</span>What happened after sending</h2><div><p>Sending opens the client’s history. The first row shows a sent proposal that the client has yet to open in the app. No purchases have been made. The advisor can time a follow-up and check execution for each instrument.</p></div></div>
+    <div class="case-views"><div class="case-tabs" role="group" aria-label="Screens"><button data-id="list" aria-pressed="true">Proposals</button><button data-id="metrics" aria-pressed="false">Metric details</button></div>
+    <a class="zoom" href="preview/bcs-list.png" aria-label="Enlarge · Proposals"><img width="2160" height="1746" src="preview/bcs-list.png" loading="lazy" alt="Proposals"></a></div>
+    <a class="explore" target="_blank" rel="noopener" href="preview/demo/index.html?example&en#list">Explore the filters and calculations ↗</a>
+    <div class="measure-intro"><h3>Reading the fourth-quarter numbers</h3>
+    <p>The example includes three earlier proposals and one new rebalance. The send date determines the reporting period. Drafts are excluded. Status filters affect the list only. Expand the new proposal to simulate opening it or filling part of the order.</p></div>
+    <div class="measures">
+    <div><small>Reached a deal</small><strong>75%</strong><p>Three of four proposals reached the deal stage. One is awaiting purchases, one is partially filled and one is complete.</p></div>
+    <div><small>Purchase plan filled</small><strong>47%</strong><p>The client bought ₽6.5 million against a ₽13.868 million plan. The new ₽4.168 million in purchases adds to the prior ₽9.7 million. Sales fund the purchases and are excluded from this total.</p></div>
+    <div><small>Opened in the app</small><strong>3 of 4</strong><p>Each proposal counts once, on its first opening in the app. The client had opened all three earlier proposals. The new one is still unread, bringing the rate down from 100% to 75%.</p></div>
+    </div>
+    <p class="note-text">A separate panel shows the result for positions closed during the quarter. Gains of ₽512,000 less losses of ₽190,000 give ₽322,000. The pending rebalance has no effect on that figure. All numbers in this section are illustrative.</p>
+  </section>
+  <section class="chapter" id="mobile">
+    <div class="split"><h2><span class="chapter-number">08</span>The same workflow on mobile</h2><div><p>During a meeting advisors can review the portfolio, adjust an amount and prepare an email. Each trade uses a two-column layout with totals pinned to the bottom of the screen. After sending, the first card shows the status and amount. Analytics are available further down.</p></div></div>
+    <div class="mobile-strip" tabindex="0" role="region" aria-label="Mobile screens"><figure><a class="zoom" href="preview/bcs-mobile-portfolio.png" aria-label="Enlarge · Current portfolio"><img width="630" height="1275" src="preview/bcs-mobile-portfolio.png" loading="lazy" alt="Current portfolio"></a><figcaption>Current portfolio</figcaption></figure><figure><a class="zoom" href="preview/bcs-mobile-create.png" aria-label="Enlarge · Top-up"><img width="630" height="1275" src="preview/bcs-mobile-create.png" loading="lazy" alt="Top-up"></a><figcaption>Top-up</figcaption></figure><figure><a class="zoom" href="preview/bcs-mobile-overview.png" aria-label="Enlarge · Overview"><img width="630" height="1275" src="preview/bcs-mobile-overview.png" loading="lazy" alt="Overview"></a><figcaption>Overview</figcaption></figure><figure><a class="zoom" href="preview/bcs-mobile-health.png" aria-label="Enlarge · Health"><img width="630" height="1275" src="preview/bcs-mobile-health.png" loading="lazy" alt="Health"></a><figcaption>Health</figcaption></figure><figure><a class="zoom" href="preview/bcs-mobile-deal.png" aria-label="Enlarge · Trades"><img width="630" height="1275" src="preview/bcs-mobile-deal.png" loading="lazy" alt="Trades"></a><figcaption>Trades</figcaption></figure><figure><a class="zoom" href="preview/bcs-mobile-send.png" aria-label="Enlarge · Delivery"><img width="630" height="1275" src="preview/bcs-mobile-send.png" loading="lazy" alt="Delivery"></a><figcaption>Delivery</figcaption></figure><figure><a class="zoom" href="preview/bcs-mobile-list.png" aria-label="Enlarge · Proposals"><img width="630" height="1275" src="preview/bcs-mobile-list.png" loading="lazy" alt="Proposals"></a><figcaption>Proposals</figcaption></figure></div>
+  </section>
+  <section class="chapter" id="team">
+    <div class="split"><h2><span class="chapter-number">09</span>How we shipped the changes</h2><div><p>I hired two designers and set up collaboration with the product team. I owned the proposal builder, rebalancing and mobile workflows, and defined shared patterns for errors and notifications.</p></div></div>
+    <div class="scope-notes">
+     <div><h3>Moving to ANT</h3><p>We migrated while shipping features. Repeated builder steps used ANT, while some screens kept the previous components for another quarter.</p></div>
+     <div><h3>Mobile scope</h3><p>We brought portfolio review, rebalancing and proposal delivery to mobile. We kept complex audits on desktop to meet the deadline.</p></div>
+    </div>
+  </section>
+  <section class="results" id="results">
+    <h2>Team outcomes</h2>
+    <div class="impact"><div><b>46 → 21 min</b><p>Time to prepare a proposal</p></div>
+    <div><b>3 days → 1 day</b><p>Time to onboard an advisor</p></div></div>
+    <p class="note-text">Preparation took 25 fewer minutes across the workflow, including CRM integration. We did not time individual steps from the start, so we cannot isolate the effect of prefilling client information.</p>
+  </section>
+  <section class="history">
+   <h2>Previous interface</h2>
+   <p>Explore the earlier prototype and see how advisors sent proposals and tracked trades.</p>
+   <a class="button" href="bcs-demo/index.html">Open earlier prototype</a>
+   <details class="appendix"><summary>Proposal builder before and after</summary><div class="revision">
           <div class="revision-buttons" hidden role="group" aria-label="Builder version"><button aria-pressed="false">Before</button>
 <button aria-pressed="true">After</button></div>
           <div class="revision-frames"><figure><a class="zoom" href="images/bcs-before.webp" aria-label="Enlarge · Before · original rebalancing workflow"><img loading="lazy" src="images/bcs-before.webp" width="1600" height="1008" alt="Before · original rebalancing workflow"></a><figcaption>Before · original rebalancing workflow</figcaption></figure>
 <figure><a class="zoom" href="images/bcs-n-main.webp" aria-label="Enlarge · After · comparing holdings during rebalancing"><img loading="lazy" src="images/bcs-n-main.webp" width="1600" height="1108" alt="After · comparing holdings during rebalancing"></a><figcaption>After · comparing holdings during rebalancing</figcaption></figure></div>
-        </div><figure><a class="zoom" href="images/bcs-n-health.webp" aria-label="Enlarge · Portfolio health: modal"><img loading="lazy" src="images/bcs-n-health.webp" width="1600" height="900" alt="Portfolio health: modal"></a><figcaption>Health score before and after: the advisor sees at once how the proposal beats the current portfolio.</figcaption></figure><details class="gallery"><summary><span>More screens (1)</span><span>Show less</span></summary><div class="pair"><figure><a class="zoom" href="images/bcs-n-send.webp" aria-label="Enlarge · Sending a proposal"><img loading="lazy" src="images/bcs-n-send.webp" width="1600" height="900" alt="Sending a proposal"></a><figcaption>The AI assistant drafts the email from parameters: formal or informal address, whether the proposal was discussed with the client.</figcaption></figure></div></details></section>
-<section class="chapter" id="part2"><div class="split"><h2><span class="chapter-number" aria-hidden="true">03</span>Following a proposal through to a deal</h2><div><p>The list links to conversion trends and separate breakdowns of gains and losses.</p>
- </div></div>
- <figure><a class="zoom" href="images/bcs-n-list.webp" aria-label="Enlarge · List of proposals and deals"><img loading="lazy" src="images/bcs-n-list.webp" width="1600" height="900" alt="List of proposals and deals"></a><figcaption>A filter by proposal status: from draft to completed.</figcaption></figure><details class="gallery"><summary><span>More screens (3)</span><span>Show less</span></summary><div class="pair"><figure><a class="zoom" href="images/bcs-n-conv.webp" aria-label="Enlarge · Conversion to deal: drawer with dynamics and recommendation"><img loading="lazy" src="images/bcs-n-conv.webp" width="1600" height="900" alt="Conversion to deal: drawer with dynamics and recommendation"></a><figcaption>Conversion to deal: drawer with dynamics and recommendation</figcaption></figure>
+        </div><figure><a class="zoom" href="images/bcs-n-health.webp" aria-label="Enlarge · Portfolio health: modal"><img loading="lazy" src="images/bcs-n-health.webp" width="1600" height="900" alt="Portfolio health: modal"></a><figcaption>Health score before and after: the advisor sees at once how the proposal beats the current portfolio.</figcaption></figure><details class="gallery"><summary><span>More screens (1)</span><span>Show less</span></summary><div class="pair"><figure><a class="zoom" href="images/bcs-n-send.webp" aria-label="Enlarge · Sending a proposal"><img loading="lazy" src="images/bcs-n-send.webp" width="1600" height="900" alt="Sending a proposal"></a><figcaption>The AI assistant drafts the email from parameters: formal or informal address, whether the proposal was discussed with the client.</figcaption></figure></div></details></details>
+   <details class="appendix" id="part2"><summary>Proposal status and trades</summary><figure><a class="zoom" href="images/bcs-n-list.webp" aria-label="Enlarge · List of proposals and deals"><img loading="lazy" src="images/bcs-n-list.webp" width="1600" height="900" alt="List of proposals and deals"></a><figcaption>A filter by proposal status: from draft to completed.</figcaption></figure><details class="gallery"><summary><span>More screens (3)</span><span>Show less</span></summary><div class="pair"><figure><a class="zoom" href="images/bcs-n-conv.webp" aria-label="Enlarge · Conversion to deal: drawer with dynamics and recommendation"><img loading="lazy" src="images/bcs-n-conv.webp" width="1600" height="900" alt="Conversion to deal: drawer with dynamics and recommendation"></a><figcaption>Conversion to deal: drawer with dynamics and recommendation</figcaption></figure>
 <figure><a class="zoom" href="images/bcs-n-plus.webp" aria-label="Enlarge · Closed in profit: totals, profitable instruments and holding period"><img loading="lazy" src="images/bcs-n-plus.webp" width="1600" height="900" alt="Closed in profit: totals, profitable instruments and holding period"></a><figcaption>Closed in profit: totals, profitable instruments and holding period</figcaption></figure>
-<figure><a class="zoom" href="images/bcs-n-minus.webp" aria-label="Enlarge · Closed in loss: losses and causes"><img loading="lazy" src="images/bcs-n-minus.webp" width="1600" height="900" alt="Closed in loss: losses and causes"></a><figcaption>Closed in loss: losses and causes</figcaption></figure></div></details></section>
-<section class="chapter" id="part3"><div class="split"><h2><span class="chapter-number" aria-hidden="true">04</span>Where desktop still matters</h2><div><p>We adapted 80% of workflows for mobile. Keeping complex audits on desktop helped us meet the deadline.</p>
- </div></div>
- <figure><a class="zoom" href="images/bcs-n-mobile.webp" aria-label="Enlarge · Mobile version: rebalancing, portfolio health, sending, list and drawer as bottom sheet"><img loading="lazy" src="images/bcs-n-mobile.webp" width="1600" height="917" alt="Mobile version: rebalancing, portfolio health, sending, list and drawer as bottom sheet"></a><figcaption>Mobile version: rebalancing, portfolio health, sending, list and drawer as bottom sheet</figcaption></figure></section><section id="team" class="leadership split"><h2>Building the first design team at BCS Fintech</h2><div>
- <p>I hired and onboarded two designers, set up collaboration with product development and presented strategic initiatives to the principal shareholder.</p>
- <p>We rolled out ANT while the team continued shipping features. To keep delivery moving, we left some screens on the previous components for another quarter.</p></div></section>
- <section class="results"><h2>Team outcomes</h2>
- <div class="grid outcomes"><div class="metric"><strong>46 → 21 min</strong><span>Time to prepare an investment proposal</span></div><div class="metric"><strong>3 → 1 day</strong><span>to onboard a new advisor</span></div>
-<div class="metric"><strong>CSI 34% → 61%</strong><span>advisor satisfaction with the platform</span></div>
-<div class="metric"><strong>0 → 15%</strong><span>share of portfolio rebalancing: a new feature became routine</span></div></div><p class="lesson">I would instrument each step of the builder from day one. Early on, we lacked the data to identify which steps slowed advisors down.</p></section>
- <section class="next"><a href="index-en.html#cases">← All projects</a>
-    <a class="onward" href="gazprombank-en.html"><div><small>Next project · Gazprombank</small><h2>Corporate lending</h2></div><img class="cover" width="1600" height="1000" src="images/editorial-gazprombank.webp?v=20261217-2" srcset="images/editorial-gazprombank-sm.webp?v=20261217-2 800w, images/editorial-gazprombank.webp?v=20261217-2 1600w" sizes="(max-width:1020px) 94vw, 34vw" loading="lazy" alt="Corporate lending"></a></section></article></main>
+<figure><a class="zoom" href="images/bcs-n-minus.webp" aria-label="Enlarge · Closed in loss: losses and causes"><img loading="lazy" src="images/bcs-n-minus.webp" width="1600" height="900" alt="Closed in loss: losses and causes"></a><figcaption>Closed in loss: losses and causes</figcaption></figure></div></details></details><details class="appendix" id="part3"><summary>Mobile interface</summary><figure><a class="zoom" href="images/bcs-n-mobile.webp" aria-label="Enlarge · Mobile version: rebalancing, portfolio health, sending, list and drawer as bottom sheet"><img loading="lazy" src="images/bcs-n-mobile.webp" width="1600" height="917" alt="Mobile version: rebalancing, portfolio health, sending, list and drawer as bottom sheet"></a><figcaption>Mobile version: rebalancing, portfolio health, sending, list and drawer as bottom sheet</figcaption></figure></details>
+  </section><section class="next"><a href="index-en.html#cases">← All projects</a>
+    <a class="onward" href="gazprombank-en.html"><div><small>Next project · Gazprombank</small><h2>Corporate lending</h2></div><img class="cover" width="1600" height="1000" src="images/editorial-gazprombank.webp?v=20261217-2" srcset="../images/editorial-gazprombank-sm.webp?v=20261217-2 800w, ../images/editorial-gazprombank.webp?v=20261217-2 1600w" sizes="(max-width:1020px) 94vw, 34vw" loading="lazy" alt="Corporate lending"></a></section></article></main>
 <footer id="contact"><div><a class="signature" href="index-en.html" aria-label="Maksim Ovsyanikov"><img width="256" height="256" src="images/logo-3d.png" alt="">Maksim<br>Ovsyanikov</a><nav aria-label="Contact links"><a href="mailto:ovsyanikov_design@mail.ru">ovsyanikov_design@mail.ru</a><a href="https://t.me/maksimdesign">Telegram</a><a href="https://www.linkedin.com/in/maksim-ovsyanikov-11b273111/">LinkedIn</a><a download href="CV-en.pdf">Download CV</a><a href="#main" aria-label="Back to top">↑</a></nav></div></footer>
 <dialog class="viewer" aria-label="Image viewer"><div class="viewer-actions"><button class="scale">Zoom in</button><button autofocus>Close ×</button></div><div><img alt=""></div></dialog></body></html>
