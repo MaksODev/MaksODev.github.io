@@ -416,3 +416,11 @@ body {font-weight:425}
 
 /* Keep the profile panel and main content comfortably close. */
 @media(min-width:1001px){.layout{column-gap:var(--edge)}}
+
+/* Project list cards. */
+.collection.list{display:flex;flex-direction:column;gap:12px}
+.list .tile{border:0;border-radius:16px;background:#f3f3f5;transition:background .2s}
+.list .tile:hover,.list .tile:focus-within{background:#eaeaf0}
+.list .open-case{padding:16px;gap:22px}
+#cases .list .tile .open-case .art{background:#fff}
+@media(max-width:760px){.list .open-case{padding:12px;gap:12px}}
