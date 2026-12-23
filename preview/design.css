@@ -166,18 +166,19 @@ body {font-weight:425}
 .story .numbers {border-block:1px solid var(--line);margin-top:25px;padding:18px 0}
 .story .key-results {
   display:flex;
-  gap:16px clamp(35px,5vw,92px);
-  margin:26px 0 0;
+  flex-wrap:wrap;
+  gap:20px clamp(40px,5vw,88px);
+  margin:30px 0 0;
 }
-.story .key-results>div {display:grid;align-content:start;gap:4px}
+.story .key-results>div {display:grid;align-content:start;gap:7px;min-width:0}
 .story .key-results strong {font-size:clamp(23px,2vw,32px);font-weight:510;line-height:1.14;letter-spacing:-.04em}
 .story .key-results span {font-size:15px;line-height:1.32;color:var(--ink2);letter-spacing:-.015em}
 @media(min-width:801px) {
   .story .opening dl:has(>div:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:600px) {
-  .story .key-results {gap:14px;margin-top:20px}
-  .story .key-results>div {flex:1}
+  .story .key-results {gap:18px 14px;margin-top:22px}
+  .story .key-results>div {flex:1 1 140px}
   .story .key-results strong {font-size:clamp(17px,5vw,23px)}
   .story .key-results span {font-size:13px}
   .story .opening .demo-launch {align-items:start;flex-direction:column}
