@@ -431,3 +431,7 @@ body {font-weight:425}
 #cases .collection.list article.tile:hover,#cases .collection.list article.tile:focus-within{background:#eaeaf0}
 #cases .collection.list .legend{display:grid;grid-template-columns:minmax(0,1fr) auto;min-width:0;width:100%}
 #cases .collection.list .legend>span{justify-self:end;text-align:right}
+
+/* Keep the review toggle after the full text while it is expanded. */
+#recs details[open] { display: flex; flex-direction: column; align-items: flex-start; }
+#recs details[open] > summary { order: 1; }
