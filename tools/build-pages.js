@@ -157,8 +157,8 @@ for (const en of [0, 1]) {
     return `<article>${html}<h3>${i ? "PDFShrink" : t("Дневник силача", "The Strongman’s Diary")}</h3><p>${i ? t("Сжатие PDF и изображений на Mac. Размер виден до запуска, документы остаются на устройстве.", "Compress PDFs and images locally on a Mac. Preview the file size before processing.") : t("Дневник подбирает программу тренировок и пересчитывает нагрузку по выполненным подходам. Данные хранятся на телефоне.", "A training diary that adjusts the program to completed sets and keeps workout data on the phone.")}</p>${i ? `<a download href="downloads/PDFShrink-macOS.zip">${t("Скачать для Mac", "Download for Mac")}</a><span class="download-meta"> · Apple Silicon · ZIP</span>` : `<a href="${root}The-Strongman-s-Diary/">${t("Открыть приложение", "Open app")}</a>`}</article>`;
   }
   const intro = t(
-    "Проектирую финтех-сервисы и рабочие инструменты для сложных задач. В BCS Fintech руковожу командой дизайна.",
-    "I design financial products and tools for complex workflows. I lead the design team at BCS Fintech.",
+    "Проектирую финтех-сервисы и рабочие инструменты для сложных задач. В БКС отвечаю за дизайн вместе с двумя дизайнерами.",
+    "I design financial products and tools for complex workflows. At BCS Fintech, I work on design together with two designers.",
   );
   page(
     "index",
