@@ -12,11 +12,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Onest:wght@400..800&family=Unbounded:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demo.css?v=1796260000">
+<link rel="stylesheet" href="../proto/manrope.css">
+<link rel="stylesheet" href="../proto/controls.css">
 </head>
 <body>
+<header class="prototype-controls">
+  <a id="returnCase" href="../bcs.html">← К кейсу</a>
+  <span>Интерактивный прототип · Ребалансировка портфеля</span>
+  <button id="resetBtn" type="button">Начать заново ↻</button>
+</header>
 <header class="bar" id="bar">
-  <a class="bar-back" href="../bcs.html" aria-label="Назад к кейсу"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span>К кейсу</span></a>
-  <div class="bar-title"><b>Ребалансировка</b><span>интерактивный прототип · BCS</span></div>
   <div class="b-flow"><label for="screens">Сценарий</label><select id="screens"><option value="rebalance">Ребалансировка</option><option value="send">Отправка клиенту</option><option value="client">Карточка клиента</option></select></div>
   <div class="bar-right">
     <div class="seg" id="devSeg" role="tablist" aria-label="Устройство">
@@ -24,7 +29,6 @@
       <button data-dev="mobile" role="tab"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7 12.5h2"/></svg>Мобильная</button>
     </div>
     <button class="pill" id="hintBtn" aria-pressed="false"><i></i>Подсказки</button>
-    <button class="pill ghost" id="resetBtn">Сбросить</button>
   </div>
 </header>
 

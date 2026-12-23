@@ -107,12 +107,11 @@ body {font-weight:425}
 .legend svg {transition:transform .22s}
 .legend span {font-size:13px;color:var(--ink2);letter-spacing:-.01em}
 .legend p {grid-column:1/-1;color:var(--ink2);font-size:clamp(14px,1.04vw,19px);line-height:1.36;letter-spacing:-.017em;text-wrap:pretty}
-.quick {position:absolute;top:12px;right:12px;background:var(--paper);color:var(--ink);display:flex;gap:5px;align-items:center;padding:9px 13px;border-radius:30px;font-size:13px;transition:opacity .2s,transform .2s}
+.quick {display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:14px;color:#235d67;transition:color .2s}
 .quick svg {width:13px;height:13px}
 @media (hover:hover) {
   .open-case:hover .legend svg {transform:translate(2px,-2px)}
-  .tile:not(:hover,:focus-within) .quick {opacity:0;transform:translateY(4px);pointer-events:none}
-  .quick:hover {background:var(--ink);color:white}
+  .quick:hover {color:var(--ink)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   #cases .tile:hover .art .layer {translate:var(--x1,0%) 0%;transition-duration:var(--ex,.62s)}
@@ -165,7 +164,24 @@ body {font-weight:425}
 .story .scope {font-size:16px;max-width:75ch;color:var(--ink2);margin-top:16px}
 .story .chapter,.story .results {border-top:1px solid var(--line)}
 .story .numbers {border-block:1px solid var(--line);margin-top:25px;padding:18px 0}
-.story .numbers summary {font-weight:500;cursor:pointer}
+.story .key-results {
+  display:flex;
+  gap:16px clamp(35px,5vw,92px);
+  margin:26px 0 0;
+}
+.story .key-results>div {display:grid;align-content:start;gap:4px}
+.story .key-results strong {font-size:clamp(23px,2vw,32px);font-weight:510;line-height:1.14;letter-spacing:-.04em}
+.story .key-results span {font-size:15px;line-height:1.32;color:var(--ink2);letter-spacing:-.015em}
+@media(min-width:801px) {
+  .story .opening dl:has(>div:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  .story .key-results {gap:14px;margin-top:20px}
+  .story .key-results>div {flex:1}
+  .story .key-results strong {font-size:clamp(17px,5vw,23px)}
+  .story .key-results span {font-size:13px}
+  .story .opening .demo-launch {align-items:start;flex-direction:column}
+}
 .results .context {max-width:70ch;color:var(--ink2);margin:18px 0}
 .results .outcomes {margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .results .metric strong {font:500 clamp(24px,2.4vw,36px) Onest}
@@ -215,7 +231,7 @@ body {font-weight:425}
   .collection {grid-template-columns:1fr;gap:30px}
   .legend {margin-top:12px}
   .legend p {font-size:15px}
-  .quick {font-size:12px;top:8px;right:8px;padding:7px 10px}
+  .quick {font-size:13px}
   .list .open-case {gap:12px}
   #cases .list .tile .open-case .art {width:23%}
   .list .legend h3 {font-size:17px}
@@ -350,11 +366,11 @@ body {font-weight:425}
 @media(max-width:980px){.story-bcs .measures{grid-template-columns:1fr}.story-bcs .measure-intro{text-align:left}}
 @media(min-width:761px){.story-bcs .mobile-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:15px}.story-bcs .mobile-strip figure{flex:0 0 clamp(230px,23%,340px);scroll-snap-align:start}}
 
-.story-bcs .demo-launch{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:25px 0}
-.story-bcs .demo-launch .button{display:inline-flex;align-items:center;justify-content:center;color:white;background:var(--forest);padding:14px 22px;border-radius:14px;font-size:17px;font-weight:510;text-decoration:none}
-.story-bcs .demo-launch .button:hover{background:#0d252a}
-.story-bcs .demo-launch span{font-size:15px;color:#566466}
-@media(max-width:600px){.story-bcs .demo-launch{gap:10px}.story-bcs .demo-launch span{font-size:14px}}
+.story .demo-launch{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:25px 0}
+.story .demo-launch .button{display:inline-flex;align-items:center;justify-content:center;color:white;background:var(--forest,#193f46);padding:14px 22px;border-radius:14px;font-size:17px;font-weight:510;text-decoration:none}
+.story .demo-launch .button:hover{background:#0d252a}
+.story .demo-launch span{font-size:15px;color:#566466}
+@media(max-width:600px){.story .demo-launch{gap:10px}.story .demo-launch span{font-size:14px}}
 
 /* Soft, individual navigation tiles. */
 .profile #menu{gap:5px}

@@ -4,6 +4,13 @@ const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const q = new URLSearchParams(location.search);
 const CASE = (q.get('case') || 'linea').replace(/[^a-z]/g, '');
+if (CASE === 'gpb' && !q.has('bare')) {
+  const credit = new URL('credit/index.html', location.href);
+  q.delete('case');
+  credit.search = q.toString();
+  location.replace(credit.href);
+  return;
+}
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* прототип открыт поверх страницы кейса: «К кейсу» и Esc закрывают окно */
 const EMBED = parent !== window && q.get('embed') === '1';
@@ -20,7 +27,10 @@ document.head.appendChild(s);
 
 function init() {
   P = window.PROTO; document.title = P.title + ' — интерактивный прототип';
-  $('#pTitle').textContent = P.title; $('#pSub').textContent = 'интерактивный прототип · ' + P.brand; $('#toCase').href = '../' + P.back;
+  $('#pTitle').textContent = P.title;
+  const from = q.get('from') || '';
+  $('#toCase').href = '../' + (from.startsWith('preview') ? 'preview/' : '') +
+    (from.endsWith('en') ? P.back.replace('.html','-en.html') : P.back);
   const modes = Object.keys(P.modes);
   mode = modes.includes(q.get('mode')) ? q.get('mode') : (innerWidth < 760 && modes.includes('mobile') ? 'mobile' : modes[0]);
   if (modes.length > 1) { const sg = $('#modeSeg'); sg.hidden = false; sg.onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.m !== mode) setMode(b.dataset.m); }; }

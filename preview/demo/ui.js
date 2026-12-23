@@ -43,8 +43,8 @@ const paths={
  ticket:'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 11v2M13 17v2'
 };
 const isEn=()=>{const q=new URLSearchParams(location.search);return q.has('en')||q.get('lang')==='en'};
-const caseUrl=()=>isEn()?'../bcs-en.html':'../bcs.html';
-const caseBar=()=>`<header class="casebar"><a class="case-back" href="${caseUrl()}" data-case-back>${I('back',17)}<span>Вернуться к кейсу</span></a><span class="casebar-note">БКС · Рабочее место советника · Демо</span></header>`;
+const caseUrl=()=>(new URLSearchParams(location.search).has('root')?'../../':'../')+(isEn()?'bcs-en.html':'bcs.html');
+const caseBar=()=>`<a class="case-back" href="${caseUrl()}" data-case-back>← К кейсу</a><span>Интерактивный прототип · Ребалансировка портфеля</span><button type="button" data-do="reset">Начать заново ↻</button>`;
 const I=(k,w=18)=>k==='dots'?`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="5" cy="12" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="19" cy="12" r="1.65"/></svg>`:`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]||paths.file}"/></svg>`;
 const icon=k=>`<span class="icon">${I(k)}</span>`, dot=(c='var(--sea)')=>`<i class="dot" style="background:${c}"></i>`;
 const badge=(s,c='')=>`<span class="pill ${c}">${s}</span>`;

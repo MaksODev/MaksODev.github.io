@@ -2,9 +2,11 @@
 const isM = () => S.mode === 'mobile';
 const stage = $('#stage'), fitEl = $('#fit'), dev = $('#dev'), app = $('#app');
 /* прототип открыт поверх страницы кейса: «К кейсу» и Esc закрывают окно */
+const caseFrom = new URLSearchParams(location.search).get('from') || '';
+$('#returnCase').href = '../' + (caseFrom.startsWith('preview') ? 'preview/' : '') + (caseFrom.endsWith('en') ? 'bcs-en.html' : 'bcs.html');
 const EMBED = parent !== window && new URLSearchParams(location.search).get('embed') === '1';
 const closeEmbed = () => parent.postMessage({ type: 'proto-close' }, '*');
-if (EMBED) document.addEventListener('click', e => { if (e.target.closest('.bar-back')) { e.preventDefault(); closeEmbed(); } }, true);
+if (EMBED) document.addEventListener('click', e => { if (e.target.closest('#returnCase')) { e.preventDefault(); closeEmbed(); } }, true);
 
 function fit() {
   const W = isM() ? 390 : 1600, H = isM() ? 844 : 900, pad = isM() ? 40 : 32;

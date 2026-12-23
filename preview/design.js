@@ -17,7 +17,7 @@
    }
    if(parent!==window && location.search==='?preview'){
      root.classList.add('embedded');
-     const demo=$('a[href*="-demo/"],.opening-cover .button');
+     const demo=$('.demo-launch .button');
      if(demo) demo.target='_blank';
      document.addEventListener('keydown',e=>{
        if(!$('dialog[open]') && ['Escape','ArrowLeft','ArrowRight'].includes(e.key) && !e.target.closest('button,.listing,.mobile-strip')) parent.postMessage({key:e.key},'*');
@@ -30,9 +30,9 @@
  const links=all('.open-case');
  const modes=all('.switch button');
  const resize=new ResizeObserver(entries=>{
-   for(const {target,contentRect} of entries) target.parentElement.style.setProperty('--rows',Math.ceil(contentRect.height)+38);
+   for(const {target,contentRect} of entries) target.style.setProperty('--rows',Math.ceil(contentRect.height)+38);
  });
- links.forEach(a=>resize.observe(a));
+ tiles.forEach(tile=>resize.observe(tile));
  modes.forEach((button,i)=>button.onclick=()=>{
    gallery.classList.toggle('list',!!i);
    modes.forEach(b=>b.setAttribute('aria-pressed',b===button));

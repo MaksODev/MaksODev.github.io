@@ -55,7 +55,7 @@ function overview(){
  closeActionMenu(false);
  const m=query.matches,listMode=current()==='list';
  const body=head(listMode,m)+(m?`<div class="row mobileid">${action('sections',line('users','Екатерина А.')+I('next',14),'flink mobile-client','aria-label="Клиент и разделы платформы"')}${action(listMode?'export':'go:list',listMode?'Скачать историю':'Предложения и сделки','flink')}</div>`:'')+(listMode?list(m):portfolio(m));
- const footer=`<div class="demo-info"><span>${dot()} Демо · 18 декабря 2026</span>${action('reset','Начать заново','flink')}</div>`;
+ const footer=`<div class="demo-info"><span>${dot()} Демо · 18 декабря 2026</span></div>`;
  work.innerHTML=`<div class="flow"><div class="window">${m?'':sidebar(listMode)}<main class="col ${m?'phone':''}">${body}${footer}${m?`<div class="sticky-create">${newButton()}</div>`:''}</main></div></div>`;
  syncRings();syncRail();requestAnimationFrame(syncRail);
 }

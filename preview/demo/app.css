@@ -1,13 +1,7 @@
 
-:root{--casebar-h:46px}
+
 body{background:var(--smoke)}
 body.locked{overflow:hidden}
-#casebar,.casebar{position:sticky;top:0;z-index:45;height:var(--casebar-h);background:#153e46;color:#fff;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 clamp(12px,2vw,24px);box-shadow:0 1px 0 #ffffff14}
-.case-back{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:32px;padding:4px 12px;border-radius:9px;background:#ffffff14;border:1px solid #ffffff30;color:#fff;font-size:13px;font-weight:500;text-decoration:none;transition:background .14s,color .14s,border-color .14s}
-.case-back:hover{background:#eaff9b;border-color:#eaff9b;color:#153e46;text-decoration:none}
-.case-back:active{background:#d4ef7a;border-color:#d4ef7a;color:#153e46}
-.case-back:focus-visible{outline:2px solid #eaff9b;outline-offset:2px}
-.casebar-note{font-size:12px;color:#b8d0d0;white-space:nowrap}
 .rail-tip{position:fixed;z-index:80;background:#0f2e34;color:#fff;border:1px solid #ffffff24;padding:6px 10px;border-radius:8px;font-size:12px;line-height:1.3;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px #0c24284d}
 #editor{position:fixed;top:var(--casebar-h);left:0;right:0;bottom:0;z-index:20;border:0;background:#f3f6f6;width:100%;height:calc(100dvh - var(--casebar-h))}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -80,7 +74,7 @@ body.locked{overflow:hidden}
 #work .simulate .btn:first-child{background:var(--teal);color:white}
 #notice:not(:empty){position:fixed;z-index:60;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:white;font-size:14px;padding:14px 22px;max-width:94%;width:max-content;border-radius:14px;box-shadow:0 8px 35px #0e22252e;pointer-events:none}
 #layer{position:static;background:none;display:contents}
-#layer .fshade{position:fixed;z-index:15}
+#layer .fshade{position:fixed;z-index:60}
 #layer .fdialog{max-width:96vw;overscroll-behavior:contain}
 #layer .fdialog>div:first-child{position:sticky;background:white;top:-2px;z-index:1}
 #layer .fdialog h2{line-height:1.2}
@@ -144,9 +138,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="0"]:focus-
  #work .frow{grid-template-columns:minmax(164px,1fr) 75px 93px 148px 86px;gap:6px}
  #work .frow .flex{flex-wrap:wrap}
 }
-@media(max-width:640px){
- .casebar-note{display:none}
-}
+
 @media(max-width:900px){
  #work .gain{grid-template-columns:minmax(0,1fr);height:auto;gap:12px}
  #work .profit,#work .earn{height:auto;overflow:visible}
