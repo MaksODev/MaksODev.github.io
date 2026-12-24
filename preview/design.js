@@ -77,38 +77,6 @@
    if(sheet.open && e.source===$('.sheet iframe').contentWindow)navigate(e.data?.key);
  });
 
- const competency=$('.competency');
- if(competency){
-   const options=[...competency.querySelectorAll('[data-competency]')];
-   const panels=[...competency.querySelectorAll('[data-competency-cases]')];
-   function select(option){
-     const selected=option.dataset.competency;
-     competency.dataset.active=selected;
-     options.forEach(item=>{
-       item.setAttribute('aria-pressed',String(item===option));
-       item.setAttribute('aria-expanded',String(item===option));
-     });
-     panels.forEach(panel=>panel.hidden=panel.dataset.competencyCases!==selected);
-   }
-   options.forEach(option=>{
-     option.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')select(option)});
-     option.addEventListener('focus',()=>select(option));
-     option.addEventListener('click',()=>select(option));
-   });
-   competency.querySelectorAll('[data-competency-point]').forEach(point=>{
-     const option=options[Number(point.dataset.competencyPoint)];
-     point.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')select(option)});
-     point.addEventListener('click',()=>select(option));
-   });
-   function close(){
-     delete competency.dataset.active;
-     options.forEach(item=>{item.setAttribute('aria-pressed','false');item.setAttribute('aria-expanded','false')});
-     panels.forEach(panel=>panel.hidden=true);
-   }
-   competency.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')close()});
-   competency.addEventListener('keydown',e=>{if(e.key==='Escape'){close();e.stopPropagation()}});
-   document.addEventListener('pointerdown',e=>{if(!competency.contains(e.target))close()});
- }
 
 })();
 
