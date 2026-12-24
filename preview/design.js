@@ -76,22 +76,7 @@
  window.addEventListener('message',e=>{
    if(sheet.open && e.source===$('.sheet iframe').contentWindow)navigate(e.data?.key);
  });
- // Three axonometric studies. Each group can separate from its neighbours.
- const draw=$('.drawing');
- const group=(x,y,d)=>'<g style="--x:'+x+'px;--y:'+y+'px">'+d+'</g>';
- const stack=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- const plate='<path d="M-67 0v7L0 41l67-34V0M0 34v7"/><path d="M-67 0 0-34 67 0 0 34Z"/>';
- const layers=stack(6,i=>group(0,10-5*i,
-    '<g transform="translate(100 '+(114-i*12)+')" style="transform:none;translate:100px '+(114-i*12)+'px" '+(i===3?'fill="var(--signal)"':'')+'>'+plate+
-    (i===5?'<ellipse rx="29" ry="14.5"/><path d="M-28 2h56M-26 5h52M-23 8h46M-18 11h36"/>':'')+'</g>'));
- const boxes=[[100,31],[59,56],[141,58],[100,89]].map(([x,y],i)=>group((x-100)*.29,(y-60)*.4,
-   '<g style="translate:'+x+'px '+y+'px"><path d="M-38 0v40L0 59l38-19V0M0 19v40"/><path '+(i===2?'fill="var(--signal)"':'')+' d="M-38 0 0-19 38 0 0 19Z"/></g>')).join('');
- const sheets=stack(10,i=>group(12-i*3,i*2-8,
-   '<g style="translate:'+(82-i*7)+'px '+(19+12*i)+'px"><path '+(i===4?'fill="var(--signal)"':'')+' d="M0 0l100 50v'+(98-i*10)+'L0 '+(98-i*10)+'Z"/></g>'));
- let k=0;
- function render(){draw.innerHTML='<svg aria-hidden="true" viewBox="0 0 200 178" stroke="#42413e" stroke-width="1" stroke-linejoin="round" fill="var(--paper)">'+[layers,boxes,sheets][k]+'</svg>'}
- draw.onclick=()=>{k=(k+1)%3;render()};
- render();
+
 })();
 
 

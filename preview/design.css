@@ -284,6 +284,18 @@ body {font-weight:425}
 .story-bcs .opening .by {color:var(--project)}
 .story-bcs .pitch {font-size:clamp(18px,1.58vw,25px);max-width:70ch;text-wrap:pretty;line-height:1.45}
 .story-bcs .opening-cover {margin:30px 0 0}
+.story-bcs .opening-cover .zoom {
+  display: block;
+  padding: clamp(16px, 3vw, 44px);
+  border-radius: var(--case-visual-radius);
+  background: #e6ebeb;
+}
+.story-bcs .opening-cover .zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 10px 32px #1a3e4614;
+}
 .story-bcs .zoom img {border-radius:var(--case-visual-radius)}
 .story-bcs .credit {color:var(--ink2);font-size:14px;margin:12px 0 28px}
 .story-bcs .opening dl {background:none;border-radius:0;margin:0;padding:16px 0;gap:22px}
@@ -368,8 +380,8 @@ body {font-weight:425}
 @media(min-width:761px){.story-bcs .mobile-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:15px}.story-bcs .mobile-strip figure{flex:0 0 clamp(230px,23%,340px);scroll-snap-align:start}}
 
 .story .demo-launch{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:25px 0}
-.story .demo-launch .button{display:inline-flex;align-items:center;justify-content:center;color:white;background:var(--forest,#193f46);padding:14px 22px;border-radius:14px;font-size:17px;font-weight:510;text-decoration:none}
-.story .demo-launch .button:hover{background:#0d252a}
+.story .demo-launch .button,.story-bcs .history .button{display:inline-flex;align-items:center;justify-content:center;color:white;background:var(--signal);padding:14px 22px;border-radius:14px;font-size:17px;font-weight:510;text-decoration:none}
+.story .demo-launch .button:hover,.story-bcs .history .button:hover{background:#d9431d;color:white}
 .story .demo-launch span{font-size:15px;color:#566466}
 @media(max-width:600px){.story .demo-launch{gap:10px}.story .demo-launch span{font-size:14px}}
 
@@ -409,7 +421,93 @@ body {font-weight:425}
 .profile #menu a[aria-current]:hover{background:#dedfe5}
 
 /* Keep the existing spacing while removing the illustration. */
-.profile .drawing{visibility:hidden;pointer-events:none}
+.profile .drawing {
+  position: static;
+  display: grid;
+  visibility: visible;
+  pointer-events: auto;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 110px;
+  height: 110px;
+  margin: auto auto 4px;
+  cursor: default;
+}
+.profile .drawing svg {width: 100%; height: 100%; overflow: visible}
+.profile .drawing .orbit {
+  transform-origin: 60px 60px;
+  stroke: #b7bdc2;
+  stroke-width: 1.4;
+  animation: profile-orbit 16s linear infinite;
+}
+.profile .drawing .orbit-two {
+  stroke: var(--signal);
+  animation-direction: reverse;
+  animation-duration: 22s;
+  animation-delay: -3s;
+}
+.profile .drawing .orbit-core {fill: var(--signal); transition: r .4s ease}
+.profile .drawing:hover .orbit-one {stroke: var(--signal); animation-duration: 6s}
+.profile .drawing:hover .orbit-two {stroke: #878f96; animation-duration: 8s}
+.profile .drawing:hover .orbit-core {r: 10px}
+@keyframes profile-orbit {to {transform: rotate(360deg)}}
+@media(max-width:1000px) {
+  .profile .drawing {width: 72px; height: 72px; margin: 20px auto 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .profile .drawing .orbit {animation: none}
+  .profile .drawing .orbit-two {transform: rotate(45deg)}
+}
+
+/* Separate the introduction from the section navigation. */
+.profile {
+  gap: 4px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.profile-info {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 20px;
+  background: #f4f4f6;
+}
+.profile #menu {
+  flex: none;
+  gap: 2px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  background: #f4f4f6;
+}
+.profile #menu a,
+.profile #menu a[aria-current] {
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.profile #menu a:hover,
+.profile #menu a:focus-visible,
+.profile #menu a[aria-current]:hover {
+  color: var(--signal);
+  background: transparent;
+}
+@media(max-width:1000px) {
+  .profile {padding: 0; background: transparent}
+  .profile-info {padding: 24px}
+  .profile #menu {position: static; inset: auto; width: auto; padding: 16px 24px; border: 0; box-shadow: none; background: #f4f4f6}
+}
+@media(max-width:760px) {
+  .profile-info {padding: 20px}
+}
+@media(min-width:1001px) and (max-height:790px) {
+  .profile-info {padding: 16px 20px}
+  .profile #menu {padding: 10px 20px}
+  .profile #menu a, .profile #menu a[aria-current] {padding: 7px 0}
+}
 
 /* Section spacing provides separation without divider lines. */
 .layout main>section:not(#cases),.layout footer{border-top:0}
@@ -449,6 +547,105 @@ body {font-weight:425}
 #cases .collection.list .legend{display:grid;grid-template-columns:minmax(0,1fr) auto;min-width:0;width:100%}
 #cases .collection.list .legend>span{justify-self:end;text-align:right}
 
+#recs details:not([open]) .review-collapse,
+#recs details[open] .review-expand {display:none}
+
+/* Project information sits together beneath the artwork. */
+#cases .collection:not(.list) .legend {
+  margin-top: 8px;
+  padding: 20px 20px 12px;
+  background: #f3f3f5;
+  border-radius: 16px 16px 0 0;
+}
+#cases .collection:not(.list) .quick {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 20px 20px;
+  background: #f3f3f5;
+  border-radius: 0 0 16px 16px;
+}
+@media(max-width:600px) {
+  #cases .collection:not(.list) .legend {padding: 16px 16px 10px}
+  #cases .collection:not(.list) .quick {padding: 0 16px 16px}
+}
+
 /* Keep the review toggle after the full text while it is expanded. */
 #recs details[open] { display: flex; flex-direction: column; align-items: flex-start; }
 #recs details[open] > summary { order: 1; }
+#recs .pair {align-items: start; gap: 16px}
+#recs .pair > article {
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 32px);
+  border-radius: 16px;
+  background: #f3f3f5;
+}
+@media(max-width:600px) {
+  #recs .pair {gap: 12px}
+}
+
+/* Text actions share the same typography and interaction states. */
+:is(#cases .quick, #vibe .vc-demo > button, #recs summary, footer nav a, .story-bcs .explore) {
+  color: var(--signal);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  border: 0;
+  transition: color .18s ease;
+}
+:is(#cases .quick, #vibe .vc-demo > button, #recs summary, footer nav a, .story-bcs .explore):hover {
+  color: #b93616;
+  text-decoration: none;
+}
+#vibe .vc-demo > button {background: transparent; padding: 0}
+
+/* Expandable case sections */
+.story :is(details.appendix, details.gallery) {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 0 clamp(16px, 2vw, 26px);
+  border: 0;
+  border-radius: 16px;
+  background: #f3f3f5;
+  text-align: left;
+}
+.story :is(details.appendix, details.gallery) > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  padding: 18px 0;
+  color: var(--ink);
+  background: transparent;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.story :is(details.appendix, details.gallery) > summary::-webkit-details-marker {display: none}
+.story :is(details.appendix, details.gallery) > summary::before,
+.story-bcs .appendix[open] > summary::before {
+  content: "";
+  display: block;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--signal);
+  border-bottom: 2px solid var(--signal);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .18s ease;
+}
+.story :is(details.appendix, details.gallery)[open] > summary::before,
+.story-bcs .appendix[open] > summary::before {transform: rotate(225deg) translate(-2px, -2px)}
+.story :is(details.appendix, details.gallery)[open] {padding-bottom: 20px}
+.story :is(details.appendix, details.gallery) > summary:hover {color: #b93616}
+.story :is(details.appendix, details.gallery) > summary:focus-visible {outline: 2px solid var(--signal); outline-offset: -2px}
